@@ -29,11 +29,23 @@ function jerseySvg(primary, secondary) {
     </svg>`;
 }
 
+function productImages(p) {
+  if (p.images && p.images.length) return p.images;
+  if (p.image) return [p.image];
+  return null;
+}
+
 function productMedia(p) {
-  if (p.image) {
-    return `<img src="${p.image}" alt="${p.name}" loading="lazy" />`;
-  }
-  return jerseySvg(p.primary, p.secondary);
+  const images = productImages(p);
+  if (!images) return jerseySvg(p.primary, p.secondary);
+
+  const dots = images.length > 1
+    ? `<div class="gallery-dots">
+        ${images.map((_, i) => `<button type="button" class="gallery-dot${i === 0 ? " active" : ""}" data-id="${p.id}" data-index="${i}" aria-label="Foto ${i + 1}"></button>`).join("")}
+      </div>`
+    : "";
+
+  return `<img class="gallery-img" id="media-${p.id}" src="${images[0]}" alt="${p.name}" loading="lazy" />${dots}`;
 }
 
 function productControls(p) {
@@ -72,6 +84,19 @@ function renderProducts() {
       const id = btn.dataset.id;
       const size = document.getElementById(`size-${id}`).value;
       addToCart(id, size);
+    });
+  });
+
+  grid.querySelectorAll(".gallery-dot").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const id = dot.dataset.id;
+      const index = Number(dot.dataset.index);
+      const product = PRODUCTS.find((p) => p.id === id);
+      const images = productImages(product);
+
+      document.getElementById(`media-${id}`).src = images[index];
+      dot.parentElement.querySelectorAll(".gallery-dot").forEach((d) => d.classList.remove("active"));
+      dot.classList.add("active");
     });
   });
 }

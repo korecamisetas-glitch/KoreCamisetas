@@ -304,12 +304,44 @@ a {
 }
 
 .product-media {
+  position: relative;
   aspect-ratio: 4 / 5;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #0d1219;
   overflow: hidden;
+}
+
+.gallery-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.gallery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.gallery-dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.gallery-dot.active {
+  background: var(--accent);
+  transform: scale(1.2);
 }
 
 .product-media svg {
@@ -942,9 +974,21 @@ a {
   font-size: .85rem;
 }
 
+.field-hint {
+  margin: 0;
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+.image-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .image-preview {
   margin-top: 10px;
-  width: 160px;
+  width: 110px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius);

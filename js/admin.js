@@ -36,13 +36,13 @@ async function uploadToCloudinary(file) {
   return data.secure_url;
 }
 
-function buildProductSnippet({ id, name, price, imageUrl, sizes, badge }) {
+function buildProductSnippet({ id, name, price, imageUrls, sizes, badge }) {
   const escapedName = name.replace(/"/g, '\\"');
   const parts = [
     `id: "${id}"`,
     `name: "${escapedName}"`,
     `price: ${price}`,
-    `image: "${imageUrl}"`,
+    `images: [${imageUrls.map((u) => `"${u}"`).join(", ")}]`,
     `sizes: [${sizes.map((s) => `"${s}"`).join(", ")}]`,
   ];
   if (badge) parts.push(`badge: "${badge}"`);
@@ -62,20 +62,17 @@ function clearError() {
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("productForm");
   const imageInput = document.getElementById("fieldImage");
-  const imagePreview = document.getElementById("imagePreview");
+  const imagePreviewList = document.getElementById("imagePreviewList");
   const submitBtn = document.getElementById("submitBtn");
   const resultBox = document.getElementById("resultBox");
   const codeOutput = document.getElementById("codeOutput");
   const copyBtn = document.getElementById("copyBtn");
 
   imageInput.addEventListener("change", () => {
-    const file = imageInput.files[0];
-    if (!file) {
-      imagePreview.hidden = true;
-      return;
-    }
-    imagePreview.src = URL.createObjectURL(file);
-    imagePreview.hidden = false;
+    const files = Array.from(imageInput.files);
+    imagePreviewList.innerHTML = files
+      .map((file) => `<img class="image-preview" src="${URL.createObjectURL(file)}" alt="Vista previa" />`)
+      .join("");
   });
 
   form.addEventListener("submit", async (e) => {
@@ -83,34 +80,38 @@ document.addEventListener("DOMContentLoaded", () => {
     clearError();
     resultBox.hidden = true;
 
-    const file = imageInput.files[0];
+    const files = Array.from(imageInput.files);
     const name = document.getElementById("fieldName").value.trim();
     const price = Number(document.getElementById("fieldPrice").value);
     const sizes = Array.from(document.querySelectorAll(".checkbox-chip input:checked")).map((i) => i.value);
     const badge = document.getElementById("fieldBadge").value;
 
-    if (!file || !name || !price || sizes.length === 0) {
-      showError("Completá foto, nombre, precio y al menos un talle.");
+    if (files.length === 0 || !name || !price || sizes.length === 0) {
+      showError("Completá al menos una foto, nombre, precio y un talle.");
       return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "Subiendo foto...";
 
     try {
-      const imageUrl = await uploadToCloudinary(file);
+      const imageUrls = [];
+      for (let i = 0; i < files.length; i++) {
+        submitBtn.textContent = files.length > 1 ? `Subiendo foto ${i + 1} de ${files.length}...` : "Subiendo foto...";
+        imageUrls.push(await uploadToCloudinary(files[i]));
+      }
+
       const id = nextProductId();
-      const snippet = buildProductSnippet({ id, name, price, imageUrl, sizes, badge });
+      const snippet = buildProductSnippet({ id, name, price, imageUrls, sizes, badge });
 
       codeOutput.textContent = snippet;
       resultBox.hidden = false;
       form.reset();
-      imagePreview.hidden = true;
+      imagePreviewList.innerHTML = "";
     } catch (err) {
-      showError(err.message || "No se pudo subir la foto. Revisá tu conexión e intentá de nuevo.");
+      showError(err.message || "No se pudo subir alguna foto. Revisá tu conexión e intentá de nuevo.");
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Subir foto y generar código";
+      submitBtn.textContent = "Subir fotos y generar código";
     }
   });
 

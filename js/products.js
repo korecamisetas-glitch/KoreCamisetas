@@ -2,8 +2,10 @@
 // Lo más fácil para agregar uno nuevo es usar admin.html: sube la foto a
 // Cloudinary y te genera la línea lista para pegar acá adentro del array.
 //
-// "image": URL de la foto (la que te da Cloudinary). Si la ponés,
-//   se muestra esa foto y "primary"/"secondary" se ignoran.
+// "images": array con una o varias URLs de fotos (las que te da Cloudinary).
+//   Con 2 o más, aparecen puntitos abajo de la foto para pasar entre ellas
+//   (ej: frente y espalda). Si hay "images", "primary"/"secondary" se ignoran.
+// "image" (singular): alternativa para una sola foto, equivale a images: [esa URL].
 // "primary"/"secondary": colores del dibujo de camiseta que se usa cuando NO hay "image".
 // "badge": opcional, texto corto tipo "Nuevo" o "Más vendida" (quitá la línea si no querés mostrar nada).
 //

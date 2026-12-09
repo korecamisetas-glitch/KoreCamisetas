@@ -22,15 +22,17 @@
   <main class="container admin-main">
     <h1 class="section-title">Agregar producto</h1>
     <p class="admin-intro">
-      Subí la foto (se guarda en Cloudinary), completá los datos y abajo te va a
-      aparecer la línea de código lista para pegar en <code>js/products.js</code>.
+      Subí la foto (o varias: frente, espalda, detalle — se guardan en Cloudinary),
+      completá los datos y abajo te va a aparecer la línea de código lista para
+      pegar en <code>js/products.js</code>.
     </p>
 
     <form id="productForm" class="admin-form">
       <div class="field">
-        <label for="fieldImage">Foto de la camiseta</label>
-        <input type="file" id="fieldImage" accept="image/*" required />
-        <img id="imagePreview" class="image-preview" hidden alt="Vista previa" />
+        <label for="fieldImage">Fotos de la camiseta</label>
+        <input type="file" id="fieldImage" accept="image/*" multiple required />
+        <p class="field-hint">Podés elegir más de una (ej: frente y espalda). La primera va a ser la foto principal.</p>
+        <div id="imagePreviewList" class="image-preview-list"></div>
       </div>
 
       <div class="field">
@@ -64,7 +66,7 @@
       </div>
 
       <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
-        Subir foto y generar código
+        Subir fotos y generar código
       </button>
     </form>
 
@@ -75,7 +77,7 @@
       <p>Pegá esta línea dentro del array <code>PRODUCTS</code> en <code>js/products.js</code> (antes del <code>];</code> final):</p>
       <pre id="codeOutput" class="code-output"></pre>
       <button id="copyBtn" class="btn btn-whatsapp">Copiar código</button>
-      <p class="result-note">La foto ya quedó subida a Cloudinary — este paso solo arma el texto, no edita el archivo por vos.</p>
+      <p class="result-note">Las fotos ya quedaron subidas a Cloudinary — este paso solo arma el texto, no edita el archivo por vos.</p>
     </div>
   </main>
 
