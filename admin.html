@@ -6,82 +6,149 @@
   <title>KORE Camisetas — Admin</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
 </head>
-<body>
+<body class="admin">
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">KORE <span>Camisetas</span></a>
-      <span class="admin-tag">Panel interno</span>
+      <div class="adm-header-right">
+        <span id="connStatus" class="adm-status" data-state="off">
+          <span class="adm-status-dot"></span><span id="connStatusText">Sin conectar</span>
+        </span>
+        <a href="index.html" class="adm-header-link" target="_blank" rel="noopener">Ver tienda ↗</a>
+      </div>
     </div>
   </header>
 
-  <main class="container admin-main">
-    <h1 class="section-title">Agregar producto</h1>
-    <p class="admin-intro">
-      Subí la foto (o varias: frente, espalda, detalle — se guardan en Cloudinary),
-      completá los datos y abajo te va a aparecer la línea de código lista para
-      pegar en <code>js/products.js</code>.
-    </p>
+  <main class="container adm-main">
 
-    <form id="productForm" class="admin-form">
-      <div class="field">
-        <label for="fieldImage">Fotos de la camiseta</label>
-        <input type="file" id="fieldImage" accept="image/*" multiple required />
-        <p class="field-hint">Podés elegir más de una (ej: frente y espalda). La primera va a ser la foto principal.</p>
-        <div id="imagePreviewList" class="image-preview-list"></div>
+    <!-- ============ LOGIN ============ -->
+    <section id="connectView" class="adm-connect" hidden>
+      <div class="adm-card adm-connect-card adm-login-card">
+        <span class="adm-login-icon">⚽</span>
+        <span class="adm-eyebrow">Panel de administración</span>
+        <h1 class="adm-title">Entrar</h1>
+        <p class="adm-muted">Ingresá con el mail y la contraseña del admin de KORE Camisetas.</p>
+
+        <form id="connectForm" class="adm-login-form">
+          <div class="adm-field">
+            <label class="adm-label" for="emailInput">Mail</label>
+            <input type="email" id="emailInput" class="adm-input" placeholder="tumail@gmail.com" autocomplete="username" required />
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="passwordInput">Contraseña</label>
+            <input type="password" id="passwordInput" class="adm-input" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="connectBtn" class="btn btn-primary btn-block">Entrar</button>
+        </form>
+        <p id="connectError" class="adm-error" hidden></p>
+        <p class="adm-note">🔒 La sesión dura 7 días en este navegador. Si usás una compu ajena, tocá “Cerrar sesión” al terminar.</p>
       </div>
+    </section>
 
-      <div class="field">
-        <label for="fieldName">Nombre</label>
-        <input type="text" id="fieldName" placeholder="Ej: Camiseta River Alternativa" required />
-      </div>
-
-      <div class="field">
-        <label for="fieldPrice">Precio (sin puntos ni $)</label>
-        <input type="number" id="fieldPrice" placeholder="Ej: 45000" min="0" step="1" required />
-      </div>
-
-      <div class="field">
-        <label>Talles disponibles</label>
-        <div class="checkbox-row">
-          <label class="checkbox-chip"><input type="checkbox" value="S" checked /> S</label>
-          <label class="checkbox-chip"><input type="checkbox" value="M" checked /> M</label>
-          <label class="checkbox-chip"><input type="checkbox" value="L" checked /> L</label>
-          <label class="checkbox-chip"><input type="checkbox" value="XL" checked /> XL</label>
+    <!-- ============ PANEL ============ -->
+    <section id="dashboardView" hidden>
+      <div class="adm-topbar">
+        <div>
+          <span class="adm-eyebrow">Panel de administración</span>
+          <h1 class="adm-title">Tu tienda</h1>
+        </div>
+        <div class="adm-stats">
+          <div class="adm-stat"><span id="statTotal">0</span><small>camisetas</small></div>
+          <div class="adm-stat"><span id="statStock">0</span><small>con stock</small></div>
+          <div class="adm-stat"><span id="statSoldOut">0</span><small>agotadas</small></div>
         </div>
       </div>
 
-      <div class="field">
-        <label for="fieldBadge">Etiqueta (opcional)</label>
-        <select id="fieldBadge">
-          <option value="">Ninguna</option>
-          <option value="Nuevo">Nuevo</option>
-          <option value="Más vendida">Más vendida</option>
-          <option value="Oferta">Oferta</option>
-        </select>
+      <div class="adm-grid">
+        <!-- Formulario -->
+        <form id="productForm" class="adm-card adm-form" novalidate>
+          <h2 class="adm-card-title">➕ Nueva camiseta</h2>
+
+          <div class="adm-field">
+            <span class="adm-label">Fotos</span>
+            <label id="dropzone" class="adm-dropzone" for="fieldImages">
+              <input type="file" id="fieldImages" accept="image/*" multiple hidden />
+              <span class="adm-dropzone-icon">📷</span>
+              <span><strong>Tocá para elegir</strong> o arrastrá las fotos acá</span>
+              <small>Frente, espalda, detalles… La primera es la principal.</small>
+            </label>
+            <div id="photoList" class="adm-photos"></div>
+          </div>
+
+          <div class="adm-field">
+            <label class="adm-label" for="fieldName">Nombre</label>
+            <input type="text" id="fieldName" class="adm-input" placeholder="Ej: Boca titular 2026/27" maxlength="90" />
+          </div>
+
+          <div class="adm-row">
+            <div class="adm-field">
+              <label class="adm-label" for="fieldPrice">Precio</label>
+              <div class="adm-input-prefix">
+                <span>$</span>
+                <input type="number" id="fieldPrice" class="adm-input" placeholder="45000" min="0" step="1" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="fieldBadge">Etiqueta</label>
+              <select id="fieldBadge" class="adm-input">
+                <option value="">Ninguna</option>
+                <option value="Nuevo" selected>Nuevo</option>
+                <option value="Más vendida">Más vendida</option>
+                <option value="Oferta">Oferta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="adm-field">
+            <label class="adm-label" for="fieldDescription">Descripción <small>(opcional)</small></label>
+            <textarea id="fieldDescription" class="adm-input" rows="4" placeholder="Ej: Camiseta titular temporada 2026/27. Tela liviana, escudo bordado."></textarea>
+          </div>
+
+          <div class="adm-field">
+            <span class="adm-label">Talles con stock</span>
+            <div class="adm-sizes" id="formSizes"></div>
+          </div>
+
+          <p id="formError" class="adm-error" hidden></p>
+
+          <button type="submit" id="publishBtn" class="btn btn-primary btn-block adm-publish">
+            🚀 Publicar en la tienda
+          </button>
+          <p id="publishStatus" class="adm-progress" hidden></p>
+        </form>
+
+        <!-- Vista previa -->
+        <aside class="adm-preview">
+          <span class="adm-label">Vista previa</span>
+          <div id="previewCard" class="product-card adm-preview-card"></div>
+          <p class="adm-muted adm-small">Así la van a ver tus clientes en el catálogo.</p>
+        </aside>
       </div>
 
-      <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
-        Subir fotos y generar código
-      </button>
-    </form>
+      <!-- Catálogo publicado -->
+      <section class="adm-card adm-catalog">
+        <div class="adm-catalog-head">
+          <h2 class="adm-card-title">👕 Camisetas publicadas</h2>
+          <button type="button" id="refreshBtn" class="adm-ghost-btn">↻ Actualizar</button>
+        </div>
+        <p class="adm-muted adm-small">Tocá un talle para marcarlo con o sin stock y después “Guardar stock”. Los cambios se ven en la tienda en 1-2 minutos.</p>
+        <div id="catalogList" class="adm-list"></div>
+      </section>
 
-    <p id="formError" class="form-error" hidden></p>
-
-    <div id="resultBox" class="result-box" hidden>
-      <h2>Listo 🎉</h2>
-      <p>Pegá esta línea dentro del array <code>PRODUCTS</code> en <code>js/products.js</code> (antes del <code>];</code> final):</p>
-      <pre id="codeOutput" class="code-output"></pre>
-      <button id="copyBtn" class="btn btn-whatsapp">Copiar código</button>
-      <p class="result-note">Las fotos ya quedaron subidas a Cloudinary — este paso solo arma el texto, no edita el archivo por vos.</p>
-    </div>
+      <div class="adm-footer">
+        <span class="adm-muted adm-small">Sesión iniciada como <strong id="userLabel"></strong></span>
+        <button type="button" id="disconnectBtn" class="adm-ghost-btn">Cerrar sesión</button>
+      </div>
+    </section>
   </main>
 
-  <script src="js/products.js"></script>
+  <div id="admToast" class="toast" hidden></div>
+
   <script src="js/admin.js"></script>
+  <!-- Solo marca este navegador como "dueño" para no contar tus visitas en Analytics. -->
+  <script src="js/analytics.js"></script>
 </body>
 </html>

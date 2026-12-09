@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KORE Camisetas</title>
+  <meta name="description" content="Camisetas de fútbol a buen precio. Elegí tu talle y pedí directo por WhatsApp." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">KORE <span>Camisetas</span></a>
+      <nav class="nav">
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button id="cartBtn" class="cart-btn" aria-label="Ver carrito">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container pd-page">
+    <nav class="breadcrumb" aria-label="Ruta">
+      <a href="index.html">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <a href="index.html#catalogo">Catálogo</a>
+      <span aria-hidden="true">›</span>
+      <span id="breadcrumbName" class="breadcrumb-current"></span>
+    </nav>
+
+    <!-- Lo completa js/product-page.js según el ?id= de la URL -->
+    <div id="productDetail"></div>
+
+    <section id="relatedSection" class="related" hidden>
+      <h2 class="section-title">También te puede gustar</h2>
+      <div id="relatedGrid" class="related-grid"></div>
+    </section>
+  </main>
+
+  <footer id="contacto" class="site-footer">
+    <div class="container">
+      <p>¿Dudas o pedidos grandes? Encontranos acá:</p>
+      <div class="contact-links">
+        <a id="footerWhatsapp" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">
+          💬 WhatsApp
+        </a>
+        <a id="footerInstagram" class="btn btn-instagram" href="https://www.instagram.com/korecamisetas" target="_blank" rel="noopener">
+          📷 Instagram
+        </a>
+      </div>
+      <p class="footer-phone">📞 <span id="footerPhoneNumber"></span></p>
+      <p class="footer-note">KORE Camisetas © 2026</p>
+    </div>
+  </footer>
+
+  <!-- Visor de fotos en pantalla completa -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-label="Fotos en pantalla completa">
+    <button id="lightboxClose" class="lightbox-btn lightbox-close" aria-label="Cerrar">✕</button>
+    <button id="lightboxPrev" class="lightbox-btn lightbox-prev" aria-label="Foto anterior">‹</button>
+    <img id="lightboxImg" class="lightbox-img" alt="" />
+    <button id="lightboxNext" class="lightbox-btn lightbox-next" aria-label="Foto siguiente">›</button>
+    <span id="lightboxCounter" class="lightbox-counter"></span>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Carrito -->
+  <div id="cartOverlay" class="overlay" hidden></div>
+  <aside id="cartPanel" class="cart-panel" hidden aria-label="Carrito de compras">
+    <div class="cart-header">
+      <h3>Tu pedido</h3>
+      <button id="closeCartBtn" class="icon-btn" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <p class="cart-empty">Todavía no agregaste camisetas.</p>
+    </div>
+
+    <div class="cart-customer">
+      <label for="customerName">Tu nombre</label>
+      <input type="text" id="customerName" placeholder="Nombre y apellido" />
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">$0</span>
+    </div>
+
+    <button id="checkoutBtn" class="btn btn-whatsapp btn-block" disabled>
+      Confirmar pedido por WhatsApp
+    </button>
+  </aside>
+
+  <!-- Guía de talles (el botón #sizeGuideBtn lo genera product-page.js) -->
+  <div id="sizeGuideOverlay" class="overlay" hidden></div>
+  <div id="sizeGuideModal" class="modal" hidden aria-label="Guía de talles">
+    <div class="modal-header">
+      <h3>Guía de talles</h3>
+      <button id="closeSizeGuideBtn" class="icon-btn" aria-label="Cerrar guía de talles">✕</button>
+    </div>
+    <p class="modal-note">Medidas orientativas en centímetros. Si estás entre dos talles, te recomendamos elegir el más grande.</p>
+    <table class="size-table">
+      <thead>
+        <tr><th>Talle</th><th>Pecho</th><th>Largo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>S</td><td>88–92</td><td>68</td></tr>
+        <tr><td>M</td><td>96–100</td><td>70</td></tr>
+        <tr><td>L</td><td>104–108</td><td>72</td></tr>
+        <tr><td>XL</td><td>112–116</td><td>74</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="js/products.js"></script>
+  <!-- product-page.js va ANTES que app.js: tiene que dibujar el botón
+       #sizeGuideBtn antes de que app.js le enganche el click. -->
+  <script src="js/product-page.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/analytics.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

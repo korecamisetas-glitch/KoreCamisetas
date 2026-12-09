@@ -1,127 +1,539 @@
-// TODO: completá con los datos de tu cuenta de Cloudinary.
-// Cloud name: está en el dashboard de cloudinary.com, arriba a la izquierda.
-// Upload preset: Settings (⚙) → Upload → "Upload presets" → creá uno con
-//   Signing Mode = "Unsigned" y pegá acá su nombre.
+// ============================================================================
+// Panel admin de KORE Camisetas (navegador)
+//
+// Cómo publica:
+//   1. Sube las fotos a Cloudinary (subida "unsigned", no necesita clave).
+//   2. Le manda la camiseta a la función de Vercel /api/admin (api/admin.js).
+//   3. Esa función, que corre en el SERVIDOR y tiene los secretos, la guarda
+//      en GitHub. Vercel ve el cambio y publica la tienda en 1-2 minutos.
+//
+// Acá NO hay contraseñas ni tokens: el mail y la contraseña se revisan en el
+// servidor, y el navegador solo guarda una "sesión" firmada que vence a los 7 días.
+// ============================================================================
+
 const CLOUDINARY_CLOUD_NAME = "pjk7xabw";
 const CLOUDINARY_UPLOAD_PRESET = "kore_camisetas";
 
-function nextProductId() {
-  const numbers = PRODUCTS
-    .map((p) => Number(String(p.id).replace(/^p/, "")))
-    .filter((n) => !Number.isNaN(n));
-  const max = numbers.length ? Math.max(...numbers) : 0;
-  return `p${max + 1}`;
+const API_URL = "/api/admin";
+const ALL_SIZES = ["S", "M", "L", "XL"];
+const SESSION_STORAGE_KEY = "kore-admin-session";
+const EMAIL_STORAGE_KEY = "kore-admin-email";
+
+// --- Estado ---
+const state = {
+  session: null,
+  catalog: [],        // última versión que devolvió el servidor
+  photos: [],         // [{ file, url }] fotos elegidas para la camiseta nueva
+  formSizes: new Set(ALL_SIZES),
+  busy: false,
+};
+
+// ============================================================================
+// Utilidades
+// ============================================================================
+
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + Number(n || 0).toLocaleString("es-AR");
+
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-async function uploadToCloudinary(file) {
-  if (CLOUDINARY_CLOUD_NAME === "TU_CLOUD_NAME" || CLOUDINARY_UPLOAD_PRESET === "TU_UPLOAD_PRESET") {
-    throw new Error("Falta configurar CLOUDINARY_CLOUD_NAME / CLOUDINARY_UPLOAD_PRESET en js/admin.js");
+function productImages(p) {
+  if (p.images && p.images.length) return p.images;
+  if (p.image) return [p.image];
+  return [];
+}
+
+// Versión más liviana de la foto de Cloudinary para miniaturas.
+function thumbUrl(url) {
+  return url.includes("/image/upload/")
+    ? url.replace("/image/upload/", "/image/upload/w_200,h_250,c_fill,q_auto,f_auto/")
+    : url;
+}
+
+function storage(action, key, value) {
+  try {
+    if (action === "get") return localStorage.getItem(key);
+    if (action === "set") localStorage.setItem(key, value);
+    if (action === "remove") localStorage.removeItem(key);
+  } catch {
+    // Navegador sin localStorage: la sesión dura solo mientras la pestaña esté abierta.
+  }
+  return null;
+}
+
+let toastTimer = null;
+function toast(message) {
+  const el = $("admToast");
+  el.textContent = message;
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add("show"));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+    setTimeout(() => { el.hidden = true; }, 200);
+  }, 3200);
+}
+
+function showError(id, message) {
+  const el = $(id);
+  el.textContent = message;
+  el.hidden = !message;
+}
+
+// ============================================================================
+// Servidor (/api/admin)
+// ============================================================================
+
+async function api(action, data = {}) {
+  let res;
+  try {
+    res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(state.session ? { Authorization: `Bearer ${state.session}` } : {}),
+      },
+      body: JSON.stringify({ action, ...data }),
+    });
+  } catch {
+    throw new Error("No hay conexión con el servidor. Revisá tu internet.");
   }
 
+  const json = await res.json().catch(() => null);
+
+  if (!json) {
+    // Respuesta que no es JSON: casi siempre es que la función no existe
+    // (página abierta desde la compu o sin subir a Vercel).
+    throw new Error("No se encontró el servidor del admin. Abrí el admin desde tu página publicada en Vercel.");
+  }
+
+  if (res.status === 401 && action !== "login") {
+    logout();
+    throw new Error(json.error || "Tu sesión venció. Volvé a entrar.");
+  }
+
+  if (!res.ok) throw new Error(json.error || `Error ${res.status}`);
+  return json;
+}
+
+// ============================================================================
+// Cloudinary
+// ============================================================================
+
+async function uploadToCloudinary(file) {
   const formData = new FormData();
   formData.append("file", file);
   formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
 
-  const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
     method: "POST",
     body: formData,
   });
+  if (!res.ok) {
+    const detail = await res.json().catch(() => null);
+    throw new Error(detail?.error?.message || `Cloudinary respondió ${res.status}`);
+  }
+  return (await res.json()).secure_url;
+}
 
-  if (!response.ok) {
-    const detail = await response.json().catch(() => null);
-    throw new Error(detail?.error?.message || `Cloudinary respondió ${response.status}`);
+// ============================================================================
+// Login / sesión
+// ============================================================================
+
+function setStatus(stateName, text) {
+  $("connStatus").dataset.state = stateName;
+  $("connStatusText").textContent = text;
+}
+
+function showView(name) {
+  $("connectView").hidden = name !== "connect";
+  $("dashboardView").hidden = name !== "dashboard";
+}
+
+// Con la sesión ya guardada: trae el catálogo y muestra el panel.
+async function enterDashboard() {
+  setStatus("loading", "Cargando…");
+  const { products } = await api("list");
+  state.catalog = products;
+  $("userLabel").textContent = storage("get", EMAIL_STORAGE_KEY) || "admin";
+  setStatus("on", "Sesión iniciada");
+  showView("dashboard");
+  renderCatalog();
+}
+
+function logout() {
+  storage("remove", SESSION_STORAGE_KEY);
+  state.session = null;
+  state.catalog = [];
+  setStatus("off", "Sin sesión");
+  showView("connect");
+}
+
+// ============================================================================
+// Formulario: fotos
+// ============================================================================
+
+function addPhotos(files) {
+  const images = Array.from(files).filter((f) => f.type.startsWith("image/"));
+  images.forEach((file) => state.photos.push({ file, url: URL.createObjectURL(file) }));
+  renderPhotos();
+  renderPreview();
+}
+
+function movePhoto(index, delta) {
+  const target = index + delta;
+  if (target < 0 || target >= state.photos.length) return;
+  [state.photos[index], state.photos[target]] = [state.photos[target], state.photos[index]];
+  renderPhotos();
+  renderPreview();
+}
+
+function removePhoto(index) {
+  URL.revokeObjectURL(state.photos[index].url);
+  state.photos.splice(index, 1);
+  renderPhotos();
+  renderPreview();
+}
+
+function renderPhotos() {
+  $("photoList").innerHTML = state.photos.map((p, i) => `
+    <div class="adm-photo">
+      <img src="${p.url}" alt="Foto ${i + 1}" />
+      ${i === 0 ? `<span class="adm-photo-main">Principal</span>` : ""}
+      <div class="adm-photo-actions">
+        <button type="button" data-act="left" data-i="${i}" aria-label="Mover a la izquierda" ${i === 0 ? "disabled" : ""}>‹</button>
+        <button type="button" data-act="remove" data-i="${i}" aria-label="Quitar foto">✕</button>
+        <button type="button" data-act="right" data-i="${i}" aria-label="Mover a la derecha" ${i === state.photos.length - 1 ? "disabled" : ""}>›</button>
+      </div>
+    </div>`).join("");
+}
+
+// ============================================================================
+// Formulario: talles, vista previa y publicar
+// ============================================================================
+
+function sizeChipsHtml(selected) {
+  return ALL_SIZES.map((s) => `
+    <button type="button" class="adm-size${selected.has(s) ? " on" : ""}" data-size="${s}">${s}</button>`).join("");
+}
+
+function renderFormSizes() {
+  $("formSizes").innerHTML = sizeChipsHtml(state.formSizes);
+}
+
+function readForm() {
+  return {
+    name: $("fieldName").value.trim(),
+    price: Number($("fieldPrice").value),
+    badge: $("fieldBadge").value,
+    description: $("fieldDescription").value.trim(),
+    sizes: ALL_SIZES.filter((s) => state.formSizes.has(s)),
+  };
+}
+
+function renderPreview() {
+  const f = readForm();
+  const photo = state.photos[0]?.url;
+  $("previewCard").innerHTML = `
+    ${f.badge ? `<span class="product-badge">${escapeHtml(f.badge)}</span>` : ""}
+    <div class="product-media">
+      ${photo
+        ? `<img src="${photo}" alt="" />`
+        : `<span class="adm-preview-empty">📷<br />Agregá fotos</span>`}
+      ${state.photos.length > 1 ? `<span class="photo-count">📷 ${state.photos.length}</span>` : ""}
+    </div>
+    <div class="product-body">
+      <span class="product-name">${escapeHtml(f.name) || "Nombre de la camiseta"}</span>
+      <span class="product-price">${f.price ? money(f.price) : "$ —"}</span>
+      <span class="adm-preview-sizes">${f.sizes.length ? `Talles: ${f.sizes.join(" · ")}` : "Sin talles → Agotado"}</span>
+    </div>`;
+}
+
+function validateForm(f) {
+  if (state.photos.length === 0) return "Agregá al menos una foto.";
+  if (!f.name) return "Poné el nombre de la camiseta.";
+  if (!f.price || f.price <= 0) return "Poné un precio válido.";
+  if (f.sizes.length === 0) return "Elegí al menos un talle con stock.";
+  return "";
+}
+
+function setProgress(text) {
+  $("publishStatus").textContent = text;
+  $("publishStatus").hidden = !text;
+}
+
+function resetForm() {
+  $("productForm").reset();
+  $("fieldBadge").value = "Nuevo";
+  state.photos.forEach((p) => URL.revokeObjectURL(p.url));
+  state.photos = [];
+  state.formSizes = new Set(ALL_SIZES);
+  renderPhotos();
+  renderFormSizes();
+  renderPreview();
+}
+
+async function publish(e) {
+  e.preventDefault();
+  if (state.busy) return;
+
+  const f = readForm();
+  const problem = validateForm(f);
+  showError("formError", problem);
+  if (problem) return;
+
+  state.busy = true;
+  $("publishBtn").disabled = true;
+
+  try {
+    const images = [];
+    for (let i = 0; i < state.photos.length; i++) {
+      setProgress(`📤 Subiendo foto ${i + 1} de ${state.photos.length}…`);
+      images.push(await uploadToCloudinary(state.photos[i].file));
+    }
+
+    setProgress("💾 Publicando en la tienda…");
+    const { products } = await api("add", { product: { ...f, images } });
+    state.catalog = products;
+
+    resetForm();
+    renderCatalog();
+    setProgress("");
+    toast(`✅ ¡Publicada! "${f.name}" aparece en la tienda en 1-2 minutos.`);
+  } catch (err) {
+    setProgress("");
+    showError("formError", err.message || "Algo falló. Probá de nuevo.");
+  } finally {
+    state.busy = false;
+    $("publishBtn").disabled = false;
+  }
+}
+
+// ============================================================================
+// Catálogo publicado: stock y borrar
+// ============================================================================
+
+function renderStats() {
+  const total = state.catalog.length;
+  const soldOut = state.catalog.filter((p) => p.sizes.length === 0).length;
+  $("statTotal").textContent = total;
+  $("statStock").textContent = total - soldOut;
+  $("statSoldOut").textContent = soldOut;
+}
+
+function renderCatalog() {
+  renderStats();
+  const list = $("catalogList");
+
+  if (state.catalog.length === 0) {
+    list.innerHTML = `<div class="adm-empty">Todavía no publicaste camisetas. Cargá la primera arriba 👆</div>`;
+    return;
   }
 
-  const data = await response.json();
-  return data.secure_url;
+  list.innerHTML = state.catalog.map((p) => {
+    const imgs = productImages(p);
+    const soldOut = p.sizes.length === 0;
+    return `
+      <div class="adm-item" data-id="${escapeHtml(p.id)}">
+        <a class="adm-item-thumb" href="producto.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">
+          ${imgs[0] ? `<img src="${thumbUrl(imgs[0])}" alt="" loading="lazy" />` : "👕"}
+        </a>
+        <div class="adm-item-info">
+          <span class="adm-item-name">${escapeHtml(p.name)}</span>
+          <span class="adm-item-meta">
+            <span class="adm-item-price">${money(p.price)}</span>
+            · ${imgs.length} foto${imgs.length === 1 ? "" : "s"}
+            ${soldOut ? `· <span class="adm-tag-out">Agotada</span>` : ""}
+            ${p.badge ? `· <span class="adm-tag">${escapeHtml(p.badge)}</span>` : ""}
+          </span>
+          <div class="adm-sizes adm-sizes--sm">${sizeChipsHtml(new Set(p.sizes))}</div>
+        </div>
+        <div class="adm-item-actions">
+          <button type="button" class="btn btn-add adm-save" hidden>Guardar stock</button>
+          <button type="button" class="adm-delete" aria-label="Borrar ${escapeHtml(p.name)}">🗑</button>
+        </div>
+      </div>`;
+  }).join("");
 }
 
-function buildProductSnippet({ id, name, price, imageUrls, sizes, badge }) {
-  const escapedName = name.replace(/"/g, '\\"');
-  const parts = [
-    `id: "${id}"`,
-    `name: "${escapedName}"`,
-    `price: ${price}`,
-    `images: [${imageUrls.map((u) => `"${u}"`).join(", ")}]`,
-    `sizes: [${sizes.map((s) => `"${s}"`).join(", ")}]`,
-  ];
-  if (badge) parts.push(`badge: "${badge}"`);
-  return `  { ${parts.join(", ")} },`;
+function itemSelectedSizes(item) {
+  return Array.from(item.querySelectorAll(".adm-size.on")).map((b) => b.dataset.size);
 }
 
-function showError(message) {
-  const el = document.getElementById("formError");
-  el.textContent = message;
-  el.hidden = false;
+async function saveStock(item) {
+  const btn = item.querySelector(".adm-save");
+  btn.disabled = true;
+  btn.textContent = "Guardando…";
+  try {
+    const { products } = await api("stock", { id: item.dataset.id, sizes: itemSelectedSizes(item) });
+    state.catalog = products;
+    renderCatalog();
+    toast("✅ Stock guardado. Se actualiza en la tienda en 1-2 minutos.");
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "Guardar stock";
+    toast(`⚠️ ${err.message}`);
+  }
 }
 
-function clearError() {
-  document.getElementById("formError").hidden = true;
+async function deleteProduct(item) {
+  const product = state.catalog.find((p) => p.id === item.dataset.id);
+  if (!confirm(`¿Borrar "${product?.name}" de la tienda?\n\nEsto no se puede deshacer desde el admin.`)) return;
+
+  item.classList.add("adm-item--busy");
+  try {
+    const { products } = await api("delete", { id: item.dataset.id });
+    state.catalog = products;
+    renderCatalog();
+    toast("🗑 Camiseta borrada. Desaparece de la tienda en 1-2 minutos.");
+  } catch (err) {
+    item.classList.remove("adm-item--busy");
+    toast(`⚠️ ${err.message}`);
+  }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("productForm");
-  const imageInput = document.getElementById("fieldImage");
-  const imagePreviewList = document.getElementById("imagePreviewList");
-  const submitBtn = document.getElementById("submitBtn");
-  const resultBox = document.getElementById("resultBox");
-  const codeOutput = document.getElementById("codeOutput");
-  const copyBtn = document.getElementById("copyBtn");
+async function refreshCatalog() {
+  const btn = $("refreshBtn");
+  btn.disabled = true;
+  try {
+    state.catalog = (await api("list")).products;
+    renderCatalog();
+  } catch (err) {
+    toast(`⚠️ ${err.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
 
-  imageInput.addEventListener("change", () => {
-    const files = Array.from(imageInput.files);
-    imagePreviewList.innerHTML = files
-      .map((file) => `<img class="image-preview" src="${URL.createObjectURL(file)}" alt="Vista previa" />`)
-      .join("");
+// ============================================================================
+// Init
+// ============================================================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+  // --- Login ---
+  const savedEmail = storage("get", EMAIL_STORAGE_KEY);
+  if (savedEmail) $("emailInput").value = savedEmail;
+
+  $("connectForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("emailInput").value.trim();
+    const password = $("passwordInput").value;
+    if (!email || !password) return;
+
+    showError("connectError", "");
+    $("connectBtn").disabled = true;
+    $("connectBtn").textContent = "Entrando…";
+    setStatus("loading", "Entrando…");
+
+    try {
+      const { session } = await api("login", { email, password });
+      state.session = session;
+      storage("set", SESSION_STORAGE_KEY, session);
+      storage("set", EMAIL_STORAGE_KEY, email);
+      $("passwordInput").value = "";
+      await enterDashboard();
+      toast("👋 ¡Bienvenido! Ya podés publicar camisetas.");
+    } catch (err) {
+      if (!state.session) setStatus("off", "Sin sesión");
+      showError("connectError", err.message);
+    } finally {
+      $("connectBtn").disabled = false;
+      $("connectBtn").textContent = "Entrar";
+    }
   });
 
-  form.addEventListener("submit", async (e) => {
+  $("disconnectBtn").addEventListener("click", () => {
+    if (confirm("¿Cerrar sesión en este navegador?")) logout();
+  });
+
+  // --- Fotos ---
+  $("fieldImages").addEventListener("change", (e) => {
+    addPhotos(e.target.files);
+    e.target.value = ""; // permite volver a elegir la misma foto
+  });
+
+  const dropzone = $("dropzone");
+  ["dragenter", "dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => {
     e.preventDefault();
-    clearError();
-    resultBox.hidden = true;
+    dropzone.classList.add("drag");
+  }));
+  ["dragleave", "drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("drag");
+  }));
+  dropzone.addEventListener("drop", (e) => addPhotos(e.dataTransfer.files));
 
-    const files = Array.from(imageInput.files);
-    const name = document.getElementById("fieldName").value.trim();
-    const price = Number(document.getElementById("fieldPrice").value);
-    const sizes = Array.from(document.querySelectorAll(".checkbox-chip input:checked")).map((i) => i.value);
-    const badge = document.getElementById("fieldBadge").value;
+  $("photoList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const i = Number(btn.dataset.i);
+    if (btn.dataset.act === "left") movePhoto(i, -1);
+    if (btn.dataset.act === "right") movePhoto(i, 1);
+    if (btn.dataset.act === "remove") removePhoto(i);
+  });
 
-    if (files.length === 0 || !name || !price || sizes.length === 0) {
-      showError("Completá al menos una foto, nombre, precio y un talle.");
+  // --- Talles del formulario ---
+  $("formSizes").addEventListener("click", (e) => {
+    const chip = e.target.closest(".adm-size");
+    if (!chip) return;
+    const s = chip.dataset.size;
+    state.formSizes.has(s) ? state.formSizes.delete(s) : state.formSizes.add(s);
+    renderFormSizes();
+    renderPreview();
+  });
+
+  // --- Vista previa en vivo ---
+  ["fieldName", "fieldPrice", "fieldBadge", "fieldDescription"].forEach((id) => {
+    $(id).addEventListener("input", renderPreview);
+  });
+
+  $("productForm").addEventListener("submit", publish);
+
+  // --- Catálogo publicado ---
+  $("catalogList").addEventListener("click", (e) => {
+    const item = e.target.closest(".adm-item");
+    if (!item || item.classList.contains("adm-item--busy")) return;
+
+    const chip = e.target.closest(".adm-size");
+    if (chip) {
+      chip.classList.toggle("on");
+      const original = state.catalog.find((p) => p.id === item.dataset.id)?.sizes || [];
+      const now = itemSelectedSizes(item);
+      const changed = now.length !== original.length || now.some((s) => !original.includes(s));
+      item.querySelector(".adm-save").hidden = !changed;
       return;
     }
-
-    submitBtn.disabled = true;
-
-    try {
-      const imageUrls = [];
-      for (let i = 0; i < files.length; i++) {
-        submitBtn.textContent = files.length > 1 ? `Subiendo foto ${i + 1} de ${files.length}...` : "Subiendo foto...";
-        imageUrls.push(await uploadToCloudinary(files[i]));
-      }
-
-      const id = nextProductId();
-      const snippet = buildProductSnippet({ id, name, price, imageUrls, sizes, badge });
-
-      codeOutput.textContent = snippet;
-      resultBox.hidden = false;
-      form.reset();
-      imagePreviewList.innerHTML = "";
-    } catch (err) {
-      showError(err.message || "No se pudo subir alguna foto. Revisá tu conexión e intentá de nuevo.");
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Subir fotos y generar código";
-    }
+    if (e.target.closest(".adm-save")) return saveStock(item);
+    if (e.target.closest(".adm-delete")) return deleteProduct(item);
   });
 
-  copyBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(codeOutput.textContent);
-      copyBtn.textContent = "¡Copiado!";
-      setTimeout(() => { copyBtn.textContent = "Copiar código"; }, 1500);
-    } catch {
-      showError("No se pudo copiar automáticamente, seleccioná el texto a mano.");
-    }
-  });
+  $("refreshBtn").addEventListener("click", refreshCatalog);
+
+  // --- Arranque ---
+  renderFormSizes();
+  renderPreview();
+
+  if (window.location.protocol === "file:") {
+    showView("connect");
+    showError("connectError", "El admin funciona desde tu página publicada en Vercel (tusitio.vercel.app/admin.html), no abriendo el archivo desde la compu.");
+    return;
+  }
+
+  state.session = storage("get", SESSION_STORAGE_KEY);
+  if (!state.session) {
+    setStatus("off", "Sin sesión");
+    showView("connect");
+    return;
+  }
+
+  try {
+    await enterDashboard();
+  } catch (err) {
+    if (state.session) logout(); // un 401 ya hizo logout adentro de api()
+    showError("connectError", err.message);
+  }
 });

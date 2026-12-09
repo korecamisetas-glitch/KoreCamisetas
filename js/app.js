@@ -10,9 +10,20 @@ const WHATSAPP_DISPLAY = "+54 9 261 663-3340";
 // El catálogo (PRODUCTS) ahora vive en js/products.js — index.html lo carga
 // antes que este archivo. Para agregar un producto nuevo usá admin.html.
 
-const CART_STORAGE_KEY = "kore-camisetas-cart";
+// El "-v2" descarta los carritos guardados con el catálogo viejo (se vació y
+// los ids p1, p2... se vuelven a usar para camisetas distintas). Si algún día
+// volvés a vaciar el catálogo, subile el número (v3, v4...).
+const CART_STORAGE_KEY = "kore-camisetas-cart-v2";
 
 const money = (n) => "$" + n.toLocaleString("es-AR");
+
+// Escapa texto antes de meterlo en HTML: un nombre como Boca "Xeneize"
+// rompería un alt="..." y un < podría inyectar código en la página.
+function esc(text) {
+  return String(text ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
 
 function jerseySvg(primary, secondary) {
   return `
@@ -35,9 +46,12 @@ function productImages(p) {
   return null;
 }
 
+// Link a la página de detalle de cada camiseta (producto.html?id=p1).
+const productUrl = (p) => `producto.html?id=${encodeURIComponent(p.id)}`;
+
 function productMedia(p) {
   const images = productImages(p);
-  if (!images) return jerseySvg(p.primary, p.secondary);
+  if (!images) return `<a class="product-media-link" href="${productUrl(p)}" aria-label="Ver ${esc(p.name)}">${jerseySvg(p.primary, p.secondary)}</a>`;
 
   const dots = images.length > 1
     ? `<div class="gallery-dots">
@@ -45,7 +59,11 @@ function productMedia(p) {
       </div>`
     : "";
 
-  return `<img class="gallery-img" id="media-${p.id}" src="${images[0]}" alt="${p.name}" loading="lazy" />${dots}`;
+  const count = images.length > 1 ? `<span class="photo-count">📷 ${images.length}</span>` : "";
+
+  return `<a class="product-media-link" href="${productUrl(p)}" aria-label="Ver ${esc(p.name)}">
+      <img class="gallery-img" id="media-${p.id}" src="${images[0]}" alt="${esc(p.name)}" loading="lazy" />
+    </a>${count}${dots}`;
 }
 
 function productControls(p) {
@@ -61,15 +79,27 @@ function productControls(p) {
 
 function renderProducts() {
   const grid = document.getElementById("productGrid");
+  if (!grid) return; // en producto.html no hay grilla de catálogo
+
+  if (PRODUCTS.length === 0) {
+    grid.innerHTML = `
+      <div class="catalog-empty">
+        <p class="catalog-empty-title">Estamos cargando camisetas nuevas ⚽</p>
+        <p>Muy pronto vas a ver acá todo el catálogo. Mientras tanto, escribinos por WhatsApp y te contamos qué hay disponible.</p>
+        <a class="btn btn-whatsapp" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+      </div>`;
+    return;
+  }
+
   grid.innerHTML = PRODUCTS.map((p) => {
     const soldOut = p.sizes.length === 0;
     const badge = soldOut ? "Agotado" : p.badge;
     return `
     <div class="product-card${soldOut ? " product-card--sold-out" : ""}">
-      ${badge ? `<span class="product-badge${soldOut ? " product-badge--sold-out" : ""}">${badge}</span>` : ""}
+      ${badge ? `<span class="product-badge${soldOut ? " product-badge--sold-out" : ""}">${esc(badge)}</span>` : ""}
       <div class="product-media">${productMedia(p)}</div>
       <div class="product-body">
-        <div class="product-name">${p.name}</div>
+        <a class="product-name" href="${productUrl(p)}">${esc(p.name)}</a>
         <div class="product-price">${money(p.price)}</div>
         <div class="product-controls">
           ${productControls(p)}
@@ -107,7 +137,10 @@ let cart = loadCart();
 function loadCart() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const saved = raw ? JSON.parse(raw) : [];
+    // Si se borró un producto del catálogo, lo sacamos del carrito guardado:
+    // si no, cartTotal() y renderCart() fallan al buscarle el precio.
+    return saved.filter((item) => PRODUCTS.some((p) => p.id === item.productId));
   } catch {
     return [];
   }
@@ -121,12 +154,12 @@ function saveCart() {
   }
 }
 
-function addToCart(productId, size) {
+function addToCart(productId, size, qty = 1) {
   const existing = cart.find((i) => i.productId === productId && i.size === size);
   if (existing) {
-    existing.qty += 1;
+    existing.qty += qty;
   } else {
-    cart.push({ productId, size, qty: 1 });
+    cart.push({ productId, size, qty });
   }
   saveCart();
   renderCart();
@@ -176,7 +209,7 @@ function renderCart() {
       return `
         <div class="cart-item">
           <div class="cart-item-info">
-            <span>${product.name}</span>
+            <span>${esc(product.name)}</span>
             <span class="cart-item-sub">Talle ${item.size} · ${money(product.price)} c/u</span>
           </div>
           <div class="cart-item-side">
