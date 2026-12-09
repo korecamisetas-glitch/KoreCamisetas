@@ -22,4 +22,6 @@ const PRODUCTS = [
   { id: "p6", name: "Camiseta Negra Alternativa", price: 40000, primary: "#111111", secondary: "#22c55e", sizes: ["S", "M", "L", "XL"] },
   { id: "p7", name: "Camiseta Celeste Nacional", price: 41000, primary: "#38bdf8", secondary: "#1e293b", sizes: ["S", "M", "L", "XL"] },
   { id: "p8", name: "Camiseta Tricolor Retro", price: 47000, primary: "#16a34a", secondary: "#facc15", sizes: ["S", "M", "L", "XL"], badge: "Nuevo" },
+  { id: "p9", name: "Argentina suplente MUNDIAL 2006 - Messi", price: 48000, image: "https://res.cloudinary.com/pjk7xabw/image/upload/v1796855437/f6zik5huqchfrkhikr2n.jpg", sizes: ["S", "M", "L", "XL"] },
+  { id: "p10", name: "BOCA TITULAR 2026/27 - Sin dorsal y Paredes", price: 45000, image: "https://res.cloudinary.com/pjk7xabw/image/upload/v1796855570/xdztlyl14xo41lwz0gw6.jpg", sizes: ["S", "M", "L", "XL"] },
 ];
