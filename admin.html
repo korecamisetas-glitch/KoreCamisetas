@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KORE Camisetas — Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">KORE <span>Camisetas</span></a>
+      <span class="admin-tag">Panel interno</span>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <h1 class="section-title">Agregar producto</h1>
+    <p class="admin-intro">
+      Subí la foto (se guarda en Cloudinary), completá los datos y abajo te va a
+      aparecer la línea de código lista para pegar en <code>js/products.js</code>.
+    </p>
+
+    <form id="productForm" class="admin-form">
+      <div class="field">
+        <label for="fieldImage">Foto de la camiseta</label>
+        <input type="file" id="fieldImage" accept="image/*" required />
+        <img id="imagePreview" class="image-preview" hidden alt="Vista previa" />
+      </div>
+
+      <div class="field">
+        <label for="fieldName">Nombre</label>
+        <input type="text" id="fieldName" placeholder="Ej: Camiseta River Alternativa" required />
+      </div>
+
+      <div class="field">
+        <label for="fieldPrice">Precio (sin puntos ni $)</label>
+        <input type="number" id="fieldPrice" placeholder="Ej: 45000" min="0" step="1" required />
+      </div>
+
+      <div class="field">
+        <label>Talles disponibles</label>
+        <div class="checkbox-row">
+          <label class="checkbox-chip"><input type="checkbox" value="S" checked /> S</label>
+          <label class="checkbox-chip"><input type="checkbox" value="M" checked /> M</label>
+          <label class="checkbox-chip"><input type="checkbox" value="L" checked /> L</label>
+          <label class="checkbox-chip"><input type="checkbox" value="XL" checked /> XL</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fieldBadge">Etiqueta (opcional)</label>
+        <select id="fieldBadge">
+          <option value="">Ninguna</option>
+          <option value="Nuevo">Nuevo</option>
+          <option value="Más vendida">Más vendida</option>
+          <option value="Oferta">Oferta</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+        Subir foto y generar código
+      </button>
+    </form>
+
+    <p id="formError" class="form-error" hidden></p>
+
+    <div id="resultBox" class="result-box" hidden>
+      <h2>Listo 🎉</h2>
+      <p>Pegá esta línea dentro del array <code>PRODUCTS</code> en <code>js/products.js</code> (antes del <code>];</code> final):</p>
+      <pre id="codeOutput" class="code-output"></pre>
+      <button id="copyBtn" class="btn btn-whatsapp">Copiar código</button>
+      <p class="result-note">La foto ya quedó subida a Cloudinary — este paso solo arma el texto, no edita el archivo por vos.</p>
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
