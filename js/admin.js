@@ -88,7 +88,13 @@ function showError(id, message) {
 // Servidor (/api/admin)
 // ============================================================================
 
+const OPENED_FROM_FILE_MESSAGE =
+  "Estás abriendo el admin desde el archivo de tu compu. Entrá desde la página publicada: https://korecamisetas.vercel.app/admin.html";
+
 async function api(action, data = {}) {
+  // Abierto como archivo (file:///...): no hay servidor, el fetch nunca va a andar.
+  if (window.location.protocol === "file:") throw new Error(OPENED_FROM_FILE_MESSAGE);
+
   let res;
   try {
     res = await fetch(API_URL, {
@@ -100,7 +106,7 @@ async function api(action, data = {}) {
       body: JSON.stringify({ action, ...data }),
     });
   } catch {
-    throw new Error("No hay conexión con el servidor. Revisá tu internet.");
+    throw new Error("No se pudo llegar al servidor. Revisá tu internet y que estés en https://korecamisetas.vercel.app/admin.html");
   }
 
   const json = await res.json().catch(() => null);
@@ -519,7 +525,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   if (window.location.protocol === "file:") {
     showView("connect");
-    showError("connectError", "El admin funciona desde tu página publicada en Vercel (tusitio.vercel.app/admin.html), no abriendo el archivo desde la compu.");
+    showError("connectError", OPENED_FROM_FILE_MESSAGE);
     return;
   }
 

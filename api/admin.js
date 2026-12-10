@@ -131,12 +131,41 @@ async function github(path, options = {}) {
   return res.json();
 }
 
-function githubErrorMessage(err) {
-  if (err.status === 401) return "El GITHUB_TOKEN cargado en Vercel no es válido o se venció.";
-  if (err.status === 403) return "El GITHUB_TOKEN no tiene permiso de escritura (Contents → Read and write).";
-  if (err.status === 404) return `El GITHUB_TOKEN no tiene acceso al repo ${GITHUB_OWNER}/${GITHUB_REPO}.`;
+// ¿De qué cuenta de GitHub es el token? Sirve para detectar el error más
+// común: haber creado el token con una cuenta que no es la dueña del repo.
+async function tokenOwner() {
+  try {
+    const res = await fetch("https://api.github.com/user", {
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+        "User-Agent": "kore-admin",
+      },
+    });
+    if (!res.ok) return null;
+    return (await res.json()).login || null;
+  } catch {
+    return null;
+  }
+}
+
+async function githubErrorMessage(err) {
   if (err.status === 409 || err.status === 422) return "Hubo otro cambio al mismo tiempo. Probá de nuevo.";
-  return `Error de GitHub: ${err.message}`;
+  if (err.status === 401) {
+    return "GitHub dice que el GITHUB_TOKEN no es válido (mal copiado, borrado o vencido). Generá uno nuevo y reemplazalo en Vercel.";
+  }
+
+  const owner = await tokenOwner();
+  const githubSays = `GitHub respondió: "${err.message}".`;
+
+  if (owner && owner.toLowerCase() !== GITHUB_OWNER.toLowerCase()) {
+    return `El GITHUB_TOKEN es de la cuenta "${owner}", pero la tienda está en la cuenta "${GITHUB_OWNER}". ` +
+      `Creá el token entrando a GitHub con "${GITHUB_OWNER}" y reemplazalo en Vercel. ${githubSays}`;
+  }
+
+  return `El GITHUB_TOKEN (cuenta "${owner || "desconocida"}") no tiene permiso para guardar en ${GITHUB_OWNER}/${GITHUB_REPO}. ` +
+    `Si es "Fine-grained": Only select repositories → ${GITHUB_REPO} y Contents → Read and write. ` +
+    `Si es "Classic": tiene que tener tildado "repo". ${githubSays}`;
 }
 
 function parseCatalog(fileText) {
@@ -290,7 +319,7 @@ module.exports = async (req, res) => {
     return res.status(200).json(await runAction(body));
   } catch (err) {
     const status = err.fromGithub ? 502 : (err.status || 500);
-    const message = err.fromGithub ? githubErrorMessage(err) : (err.status ? err.message : "Error inesperado en el servidor.");
+    const message = err.fromGithub ? await githubErrorMessage(err) : (err.status ? err.message : "Error inesperado en el servidor.");
     if (!err.status) console.error(err);
     return res.status(status).json({ error: message });
   }
