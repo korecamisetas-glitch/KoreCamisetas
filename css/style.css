@@ -114,6 +114,23 @@ a {
   color: var(--accent);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Versión chica de los íconos de redes, para el header. */
+.social-link.social-link--sm {
+  width: 40px;
+  height: 40px;
+}
+
+.social-link.social-link--sm svg {
+  width: 18px;
+  height: 18px;
+}
+
 .cart-btn {
   position: relative;
   background: var(--surface);
@@ -997,6 +1014,20 @@ a {
   .cart-btn {
     font-size: .8rem;
     padding: 8px 12px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .social-link.social-link--sm {
+    width: 36px;
+    height: 36px;
+  }
+
+  .social-link.social-link--sm svg {
+    width: 16px;
+    height: 16px;
   }
 
   .hero {

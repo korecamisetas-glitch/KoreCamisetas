@@ -327,8 +327,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("closeSizeGuideBtn").addEventListener("click", closeSizeGuide);
   document.getElementById("sizeGuideOverlay").addEventListener("click", closeSizeGuide);
 
-  const footerLink = document.getElementById("footerWhatsapp");
-  footerLink.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+  // Todos los links de WhatsApp (header y footer) salen del mismo número.
+  document.querySelectorAll(".js-whatsapp-link").forEach((link) => {
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+  });
 
   document.getElementById("footerPhoneNumber").textContent = WHATSAPP_DISPLAY;
 });
