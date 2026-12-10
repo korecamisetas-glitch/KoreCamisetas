@@ -61,5 +61,26 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p3",
+    "name": "Boca Aniversario 2001",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873106/yxyycmljfdnchoclkj1w.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873107/fulsljkzms7rl5maptej.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873108/nv3kqekputmmqglxl0ti.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873108/k3psja1ajg03iz6nbkw7.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873109/t8y8hvhbn8n3ve9snonm.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873109/hhqaywzyvt0eziwekjll.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873110/kywgkilr3efyoh6tj3qj.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
