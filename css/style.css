@@ -610,20 +610,47 @@ a {
   font-size: .9rem;
 }
 
-.contact-links {
+/* Íconos de redes en el footer: círculos con el color de la marca KORE,
+   y al pasar el mouse toman el color de cada red. */
+.social-links {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 13px;
+  gap: 16px;
 }
 
-.btn-instagram {
-  background: linear-gradient(45deg, #feda75, #d62976, #4f5bd5);
+.social-link {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.social-link svg {
+  width: 24px;
+  height: 24px;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: translateY(-3px);
+  border-color: transparent;
   color: #fff;
 }
 
-.btn-instagram:hover {
-  filter: brightness(1.12);
+.social-link--whatsapp:hover,
+.social-link--whatsapp:focus-visible {
+  background: #25d366;
+}
+
+.social-link--instagram:hover,
+.social-link--instagram:focus-visible {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
 }
 
 .footer-phone {
