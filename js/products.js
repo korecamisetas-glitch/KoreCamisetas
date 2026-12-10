@@ -80,7 +80,7 @@ const PRODUCTS = [
   },
   {
     "id": "p2",
-    "name": "Brasil Titual 2026",
+    "name": "Brasil Titular 2026",
     "price": 48000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873032/edfcibjwkgipqjdxucj2.jpg",
