@@ -273,9 +273,7 @@ function renderPreview() {
     <div class="product-media">
       ${photo
         ? `<img src="${photo}" alt="" />`
-        : `<span class="adm-preview-empty">📷<br />Agregá fotos</span>`}
-      ${state.photos.length > 1 ? `<span class="photo-count">📷 ${state.photos.length}</span>` : ""}
-    </div>
+        : `<span class="adm-preview-empty">📷<br />Agregá fotos</span>`}    </div>
     <div class="product-body">
       <span class="product-name">${escapeHtml(f.name) || "Nombre de la camiseta"}</span>
       <span class="product-price">${f.price ? money(f.price) : "$ —"}</span>

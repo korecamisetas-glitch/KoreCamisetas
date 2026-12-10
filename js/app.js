@@ -59,11 +59,9 @@ function productMedia(p) {
       </div>`
     : "";
 
-  const count = images.length > 1 ? `<span class="photo-count">📷 ${images.length}</span>` : "";
-
   return `<a class="product-media-link" href="${productUrl(p)}" aria-label="Ver ${esc(p.name)}">
       <img class="gallery-img" id="media-${p.id}" src="${images[0]}" alt="${esc(p.name)}" loading="lazy" />
-    </a>${count}${dots}`;
+    </a>${dots}`;
 }
 
 function productControls(p) {

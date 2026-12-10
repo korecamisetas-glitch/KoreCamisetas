@@ -998,19 +998,6 @@ a.product-name:hover {
   color: var(--accent);
 }
 
-.photo-count {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 2;
-  background: rgba(10,10,10,.75);
-  color: var(--text);
-  font-size: .7rem;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 20px;
-  pointer-events: none;
-}
 
 /* PÁGINA DE DETALLE (producto.html) */
 
