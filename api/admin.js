@@ -14,6 +14,7 @@
 //   { action: "list" }                         → { products }
 //   { action: "add", product }                 → { products }
 //   { action: "update", id, product }          → { products }
+//   { action: "move", id, direction: -1 | 1 }  → { products }
 //   { action: "stock", id, sizes }             → { products }
 //   { action: "delete", id }                   → { products }
 // Todas menos "login" necesitan el header  Authorization: Bearer <session>
@@ -284,6 +285,23 @@ async function runAction(body) {
         return list;
       }, `chore(catalog): editar ${product.name}`);
       return { products };
+    }
+
+    case "move": {
+      // Sube (-1) o baja (+1) una camiseta un lugar en el catálogo.
+      const step = Number(body.direction);
+      if (step !== -1 && step !== 1) throw new HttpError(400, "Dirección inválida.");
+      let name = body.id;
+      const products = await updateCatalog((list) => {
+        const from = list.findIndex((x) => x.id === body.id);
+        if (from === -1) throw new HttpError(404, "Esa camiseta ya no existe.");
+        const to = from + step;
+        if (to < 0 || to >= list.length) throw new HttpError(400, "Ya está en el borde de la lista.");
+        name = list[from].name;
+        [list[from], list[to]] = [list[to], list[from]];
+        return list;
+      }, `chore(catalog): mover ${body.id} ${step < 0 ? "arriba" : "abajo"}`);
+      return { products, name };
     }
 
     case "stock": {

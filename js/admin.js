@@ -418,11 +418,17 @@ function renderCatalog() {
     return;
   }
 
-  list.innerHTML = state.catalog.map((p) => {
+  const last = state.catalog.length - 1;
+  list.innerHTML = state.catalog.map((p, i) => {
     const imgs = productImages(p);
     const soldOut = p.sizes.length === 0;
     return `
       <div class="adm-item" data-id="${escapeHtml(p.id)}">
+        <div class="adm-order">
+          <button type="button" class="adm-move" data-dir="-1" aria-label="Subir" title="Subir un lugar" ${i === 0 ? "disabled" : ""}>▲</button>
+          <span class="adm-order-num">${i + 1}</span>
+          <button type="button" class="adm-move" data-dir="1" aria-label="Bajar" title="Bajar un lugar" ${i === last ? "disabled" : ""}>▼</button>
+        </div>
         <a class="adm-item-thumb" href="producto.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">
           ${imgs[0] ? `<img src="${thumbUrl(imgs[0])}" alt="" loading="lazy" />` : "👕"}
         </a>
@@ -482,6 +488,29 @@ async function deleteProduct(item) {
   } catch (err) {
     item.classList.remove("adm-item--busy");
     toast(`⚠️ ${err.message}`);
+  }
+}
+
+// Mueve una camiseta un lugar. Se bloquea toda la lista mientras guarda,
+// así dos toques seguidos no se pisan.
+async function moveProduct(item, direction) {
+  const list = $("catalogList");
+  list.classList.add("adm-list--busy");
+  item.classList.add("adm-item--moving");
+  try {
+    const { products } = await api("move", { id: item.dataset.id, direction });
+    state.catalog = products;
+    renderCatalog();
+    // Dejamos marcada la camiseta movida para que se vea dónde quedó.
+    const moved = list.querySelector(`.adm-item[data-id="${CSS.escape(item.dataset.id)}"]`);
+    moved?.classList.add("adm-item--moved");
+    moved?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    setTimeout(() => moved?.classList.remove("adm-item--moved"), 1500);
+  } catch (err) {
+    item.classList.remove("adm-item--moving");
+    toast(`⚠️ ${err.message}`);
+  } finally {
+    list.classList.remove("adm-list--busy");
   }
 }
 
@@ -624,6 +653,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       const changed = now.length !== original.length || now.some((s) => !original.includes(s));
       item.querySelector(".adm-save").hidden = !changed;
       return;
+    }
+    const move = e.target.closest(".adm-move");
+    if (move) {
+      if ($("catalogList").classList.contains("adm-list--busy")) return;
+      return moveProduct(item, Number(move.dataset.dir));
     }
     if (e.target.closest(".adm-save")) return saveStock(item);
     if (e.target.closest(".adm-edit")) return startEdit(item.dataset.id);
