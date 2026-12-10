@@ -40,6 +40,24 @@ const PRODUCTS = [
     "badge": "Nuevo"
   },
   {
+    "id": "p9",
+    "name": "Argentina Titular MUNDIAL 2006 - Messi",
+    "price": 48000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873560/xu6x8s60pco1klzz3ooc.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873561/hkamdeep6iewuosbgucl.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873562/v4sbom1rvedveesstwzd.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873562/s8znfsjactrgvluqyrio.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
+  },
+  {
     "id": "p2",
     "name": "Brasil Titual 2026",
     "price": 48000,
@@ -184,24 +202,6 @@ const PRODUCTS = [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873464/orctohoh3okvk1ufm242.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873464/jcl1xkbqzqvtwziu9rab.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873465/wxrxegslnceqiinrukmf.jpg"
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "badge": "Nuevo"
-  },
-  {
-    "id": "p9",
-    "name": "Argentina Titular MUNDIAL 2006 - Messi",
-    "price": 48000,
-    "images": [
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873560/xu6x8s60pco1klzz3ooc.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873561/hkamdeep6iewuosbgucl.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873562/v4sbom1rvedveesstwzd.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873562/s8znfsjactrgvluqyrio.jpg"
     ],
     "sizes": [
       "S",
