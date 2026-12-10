@@ -176,20 +176,25 @@ a {
   padding: 105px 0 90px;
   text-align: center;
   overflow: hidden;
-  /* Foto de estadio (CC0, Wikimedia Commons / Unsplash, Mario Klassen), en blanco
-     y negro, oscurecida y con el brillo amarillo de KORE. Abajo se funde con la
-     página para que no haya corte. */
-  --hero-photo: url("../img/hero-stadium.jpg");
+  /* Jugadores de fondo, en blanco y negro y oscurecidos, con el brillo
+     amarillo de KORE arriba. En compu la imagen va a lo ancho (se ven los
+     cuatro) y su borde de abajo se funde con el negro de la página. */
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .22), transparent 60%),
-    linear-gradient(180deg, rgba(10,10,10,.70) 0%, rgba(10,10,10,.78) 55%, var(--bg) 100%),
-    var(--hero-photo) center 35% / cover no-repeat,
+    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .20), transparent 60%),
+    linear-gradient(180deg, rgba(10,10,10,.62) 0%, rgba(10,10,10,.72) 100%),
+    linear-gradient(180deg, transparent 45%, var(--bg) 100%) top / 100% 32.1vw no-repeat,
+    url("../img/hero-players.jpg") top / 100% auto no-repeat,
     var(--bg);
 }
 
+/* En celular no entran los cuatro: se ve el centro (arriba) y se funde con el negro. */
 @media (max-width: 768px) {
   .hero {
-    --hero-photo: url("../img/hero-stadium-sm.jpg");
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .20), transparent 60%),
+      linear-gradient(180deg, rgba(10,10,10,.62) 0%, rgba(10,10,10,.75) 35%, var(--bg) 62%),
+      url("../img/hero-players.jpg") center top / auto 480px no-repeat,
+      var(--bg);
   }
 }
 
