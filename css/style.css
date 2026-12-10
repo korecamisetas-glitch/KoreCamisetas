@@ -179,8 +179,8 @@ a {
   /* Jugadores de fondo, en blanco y negro, con el brillo amarillo de KORE
      arriba. Abajo la foto sigue en humo que se va apagando hasta el negro. */
   background:
-    /* difuminado negro arriba: la foto sale suave desde el header */
-    linear-gradient(180deg, rgba(10,10,10,.97) 0%, rgba(10,10,10,.75) 7%, rgba(10,10,10,.35) 15%, transparent 24%),
+    /* difuminado corto arriba: la foto se une suave con el header */
+    linear-gradient(180deg, rgba(10,10,10,.85) 0%, rgba(10,10,10,.35) 4%, transparent 10%),
     radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .12), transparent 60%),
     linear-gradient(180deg, rgba(10,10,10,.15) 0%, rgba(10,10,10,.22) 45%, rgba(10,10,10,.30) 85%, var(--bg) 100%),
     url("../img/hero-players.jpg") center top / cover no-repeat,
@@ -191,7 +191,7 @@ a {
 @media (max-width: 768px) {
   .hero {
     background:
-      linear-gradient(180deg, rgba(10,10,10,.97) 0%, rgba(10,10,10,.7) 6%, rgba(10,10,10,.3) 13%, transparent 20%),
+      linear-gradient(180deg, rgba(10,10,10,.85) 0%, rgba(10,10,10,.35) 4%, transparent 9%),
       radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .12), transparent 60%),
       linear-gradient(180deg, rgba(10,10,10,.22) 0%, rgba(10,10,10,.35) 40%, rgba(10,10,10,.42) 85%, var(--bg) 100%),
       url("../img/hero-players.jpg") center top / auto 100% no-repeat,
