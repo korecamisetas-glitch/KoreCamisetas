@@ -4,7 +4,7 @@
 
 body.admin {
   background:
-    radial-gradient(1200px 500px at 85% -10%, rgba(183,243,74,.07), transparent 60%),
+    radial-gradient(1200px 500px at 85% -10%, rgba(var(--accent-rgb), .07), transparent 60%),
     var(--bg);
   min-height: 100vh;
 }
@@ -74,7 +74,8 @@ body.admin {
 }
 
 .adm-title {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: var(--font-display);
+  font-style: italic;
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 800;
   text-transform: uppercase;
@@ -175,7 +176,7 @@ body.admin {
 
 .adm-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(183,243,74,.12);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12);
 }
 
 textarea.adm-input {
@@ -254,8 +255,11 @@ textarea.adm-input {
 }
 
 .adm-login-icon {
-  font-size: 2.4rem;
-  line-height: 1;
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
+  border-radius: 50%; /* el ícono trae fondo negro cuadrado */
 }
 
 .adm-login-form {
@@ -298,7 +302,7 @@ textarea.adm-input {
 }
 
 .adm-stat span {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: var(--font-display);
   font-size: 1.8rem;
   font-weight: 800;
   line-height: 1;
@@ -342,7 +346,7 @@ textarea.adm-input {
 
 .adm-form--editing {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(183,243,74,.12);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12);
 }
 
 .adm-edit {
@@ -358,7 +362,7 @@ textarea.adm-input {
 
 .adm-edit:hover {
   border-color: var(--accent);
-  background: rgba(183,243,74,.1);
+  background: rgba(var(--accent-rgb), .1);
 }
 
 .adm-item--editing {
@@ -388,7 +392,7 @@ textarea.adm-input {
 .adm-dropzone:hover,
 .adm-dropzone.drag {
   border-color: var(--accent);
-  background: rgba(183,243,74,.05);
+  background: rgba(var(--accent-rgb), .05);
 }
 
 .adm-dropzone-icon {
@@ -411,7 +415,7 @@ textarea.adm-input {
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #0d1219;
+  background: var(--media-bg);
 }
 
 .adm-photo img {
@@ -442,7 +446,7 @@ textarea.adm-input {
   height: 24px;
   padding: 0 6px;
   border-radius: 12px;
-  background: rgba(9,11,15,.85);
+  background: rgba(10,10,10,.85);
   color: var(--text);
   font-size: .8rem;
   font-weight: 900;
@@ -456,7 +460,7 @@ textarea.adm-input {
   top: 6px;
   left: 6px;
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
   font-size: .6rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -490,7 +494,7 @@ textarea.adm-input {
 
 .adm-photo-actions button:hover:not(:disabled) {
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
 }
 
 .adm-photo-actions button:disabled {
@@ -520,7 +524,7 @@ textarea.adm-input {
 }
 
 .adm-size.on {
-  background: rgba(183,243,74,.12);
+  background: rgba(var(--accent-rgb), .12);
   border-color: var(--accent);
   color: var(--accent);
   text-decoration: none;
@@ -645,7 +649,7 @@ textarea.adm-input {
 .adm-move:hover:not(:disabled) {
   border-color: var(--accent);
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
 }
 
 .adm-move:disabled {
@@ -664,7 +668,7 @@ textarea.adm-input {
 
 .adm-item--moved {
   border-color: var(--accent);
-  background: rgba(183,243,74,.08);
+  background: rgba(var(--accent-rgb), .08);
 }
 
 .adm-item {
@@ -693,7 +697,7 @@ textarea.adm-input {
   aspect-ratio: 4 / 5;
   border-radius: 8px;
   overflow: hidden;
-  background: #0d1219;
+  background: var(--media-bg);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,16 +1,21 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #090b0f;
-  --bg-alt: #10141b;
-  --surface: #151b24;
-  --surface-2: #202936;
-  --text: #f8fafc;
-  --text-muted: #929dab;
-  --accent: #b7f34a;
-  --accent-dark: #96cf32;
-  --border: #28313d;
+  /* Paleta KORE, sacada del logo: negro #0a0a0a, amarillo #f5c400, blanco. */
+  --bg: #0a0a0a;
+  --bg-alt: #111111;
+  --surface: #161616;
+  --surface-2: #1f1f1f;
+  --media-bg: #121212;
+  --text: #ffffff;
+  --text-muted: #a3a3a3;
+  --accent: #f5c400;
+  --accent-dark: #d9ad00;
+  --accent-rgb: 245, 196, 0; /* el amarillo en formato para rgba() */
+  --on-accent: #0a0a0a;      /* texto arriba de un fondo amarillo */
+  --border: #2a2a2a;
+  --font-display: 'Poppins', sans-serif;
   --radius: 12px;
   --shadow: 0 15px 40px rgba(0,0,0,.25);
 }
@@ -46,7 +51,7 @@ a {
 /* HEADER */
 
 .site-header {
-  background: rgba(9,11,15,.92);
+  background: rgba(10,10,10,.92);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(255,255,255,.07);
   position: sticky;
@@ -63,17 +68,31 @@ a {
 }
 
 .logo {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 2rem;
-  font-weight: 900;
-  letter-spacing: -1px;
-  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
-.logo span {
-  color: var(--accent);
+.logo img {
+  display: block;
+  height: 34px;
+  width: auto;
+  transition: transform .2s ease;
+}
+
+.logo:hover img {
+  transform: scale(1.04);
+}
+
+/* La barrita amarilla inclinada del logo, para usar como detalle de marca. */
+.brand-slash {
+  display: inline-block;
+  width: 38px;
+  height: 7px;
+  background: var(--accent);
+  transform: skewX(-38deg);
+  flex-shrink: 0;
 }
 
 .nav {
@@ -119,7 +138,7 @@ a {
   top: -8px;
   right: -8px;
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
   font-size: .7rem;
   font-weight: 800;
   border-radius: 50px;
@@ -141,8 +160,8 @@ a {
   text-align: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(183,243,74,.13), transparent 55%),
-    linear-gradient(180deg, #111923 0%, var(--bg) 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .13), transparent 55%),
+    linear-gradient(180deg, #161616 0%, var(--bg) 100%);
 }
 
 .hero-pattern {
@@ -163,9 +182,9 @@ a {
 
 .hero-eyebrow {
   display: inline-block;
-  background: rgba(183,243,74,.09);
+  background: rgba(var(--accent-rgb), .09);
   color: var(--accent);
-  border: 1px solid rgba(183,243,74,.25);
+  border: 1px solid rgba(var(--accent-rgb), .25);
   border-radius: 4px;
   padding: 7px 15px;
   font-size: .75rem;
@@ -175,14 +194,29 @@ a {
   margin-bottom: 24px;
 }
 
+.hero-logo {
+  display: block;
+  width: min(520px, 86%);
+  height: auto;
+  margin: 0 auto 34px;
+  filter: drop-shadow(0 10px 30px rgba(var(--accent-rgb), .12));
+}
+
 .hero h1 {
-  margin: 0 0 20px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(3rem, 7vw, 5.8rem);
-  font-weight: 900;
-  line-height: .98;
-  letter-spacing: -2px;
+  margin: 0 auto 20px;
+  max-width: 760px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.12;
+  letter-spacing: -.5px;
   text-transform: uppercase;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: italic;
 }
 
 .hero p {
@@ -213,7 +247,7 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #cbd5e1;
+  color: #d4d4d4;
   font-size: .82rem;
   font-weight: 600;
 }
@@ -235,12 +269,26 @@ a {
 }
 
 .section-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 2.3rem;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
   font-weight: 800;
+  font-style: italic;
   letter-spacing: -.5px;
   text-transform: uppercase;
   margin: 0;
+}
+
+/* Barrita amarilla inclinada antes de cada título, como en el logo. */
+.section-title::before {
+  content: "";
+  width: 34px;
+  height: 7px;
+  background: var(--accent);
+  transform: skewX(-38deg);
+  flex-shrink: 0;
 }
 
 .link-btn {
@@ -284,8 +332,8 @@ a {
 
 .product-card:hover {
   transform: translateY(-7px);
-  border-color: rgba(183,243,74,.55);
-  box-shadow: var(--shadow), 0 0 25px rgba(183,243,74,.07);
+  border-color: rgba(var(--accent-rgb), .55);
+  box-shadow: var(--shadow), 0 0 25px rgba(var(--accent-rgb), .07);
 }
 
 .product-badge {
@@ -293,7 +341,7 @@ a {
   top: 14px;
   left: 14px;
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
   font-size: .65rem;
   font-weight: 900;
   letter-spacing: 1px;
@@ -309,7 +357,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0d1219;
+  background: var(--media-bg);
   overflow: hidden;
 }
 
@@ -416,7 +464,7 @@ a {
 .size-select {
   flex: 1;
   min-width: 0;
-  background: #0d1219;
+  background: var(--media-bg);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -454,19 +502,19 @@ a {
 
 .btn-primary {
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
   padding: 15px 32px;
   font-size: .85rem;
 }
 
 .btn-primary:hover {
   background: var(--accent-dark);
-  box-shadow: 0 8px 25px rgba(183,243,74,.18);
+  box-shadow: 0 8px 25px rgba(var(--accent-rgb), .18);
 }
 
 .btn-add {
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
   white-space: nowrap;
 }
 
@@ -497,7 +545,7 @@ a {
 /* FOOTER */
 
 .site-footer {
-  background: #07090d;
+  background: #070707;
   border-top: 1px solid var(--border);
   padding: 55px 20px;
   text-align: center;
@@ -531,10 +579,17 @@ a {
   font-size: .9rem;
 }
 
+.footer-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 0 auto 26px;
+}
+
 .footer-note {
   margin-top: 25px;
   font-size: .75rem;
-  color: #667080;
+  color: #6b6b6b;
 }
 
 /* OVERLAY */
@@ -563,7 +618,7 @@ a {
   right: 0;
   height: 100%;
   width: min(420px, 100%);
-  background: #10141b;
+  background: var(--bg-alt);
   border-left: 1px solid var(--border);
   z-index: 21;
   display: flex;
@@ -724,7 +779,7 @@ a {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: #10141b;
+  background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: 12px;
   width: min(440px, calc(100% - 32px));
@@ -773,7 +828,7 @@ a {
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
   padding: 12px 22px;
   border-radius: 6px;
   font-weight: 800;
@@ -844,8 +899,8 @@ a {
     padding: 14px;
   }
 
-  .logo {
-    font-size: 1.7rem;
+  .logo img {
+    height: 28px;
   }
 
   .nav {
@@ -948,7 +1003,7 @@ a.product-name:hover {
   top: 14px;
   right: 14px;
   z-index: 2;
-  background: rgba(9,11,15,.75);
+  background: rgba(10,10,10,.75);
   color: var(--text);
   font-size: .7rem;
   font-weight: 700;
@@ -1008,7 +1063,7 @@ a.product-name:hover {
 .pd-main {
   position: relative;
   aspect-ratio: 4 / 5;
-  background: #0d1219;
+  background: var(--media-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -1036,7 +1091,7 @@ a.product-name:hover {
   position: absolute;
   z-index: 2;
   border: none;
-  background: rgba(9,11,15,.7);
+  background: rgba(10,10,10,.7);
   color: var(--text);
   cursor: pointer;
   display: flex;
@@ -1071,7 +1126,7 @@ a.product-name:hover {
 .pd-arrow:hover,
 .pd-zoom:hover {
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
 }
 
 .pd-counter {
@@ -1079,7 +1134,7 @@ a.product-name:hover {
   bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(9,11,15,.75);
+  background: rgba(10,10,10,.75);
   font-size: .75rem;
   font-weight: 700;
   padding: 4px 10px;
@@ -1103,7 +1158,7 @@ a.product-name:hover {
   border: 2px solid transparent;
   border-radius: 8px;
   overflow: hidden;
-  background: #0d1219;
+  background: var(--media-bg);
   cursor: pointer;
   opacity: .6;
   transition: opacity .2s ease, border-color .2s ease;
@@ -1134,9 +1189,10 @@ a.product-name:hover {
 }
 
 .pd-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
   font-weight: 800;
+  font-style: italic;
   line-height: 1.05;
   text-transform: uppercase;
   margin: 0;
@@ -1190,7 +1246,7 @@ a.product-name:hover {
 .pd-size {
   min-width: 56px;
   padding: 12px 14px;
-  background: #0d1219;
+  background: var(--media-bg);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -1208,7 +1264,7 @@ a.product-name:hover {
 .pd-size.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
 }
 
 .pd-size--out {
@@ -1312,7 +1368,7 @@ a.product-name:hover {
 
 .related-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(183,243,74,.55);
+  border-color: rgba(var(--accent-rgb), .55);
 }
 
 .related-card .product-media img {
@@ -1334,7 +1390,7 @@ a.product-name:hover {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(5,6,9,.96);
+  background: rgba(6,6,6,.96);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1369,7 +1425,7 @@ a.product-name:hover {
 
 .lightbox-btn:hover {
   background: var(--accent);
-  color: #101509;
+  color: var(--on-accent);
 }
 
 .lightbox-btn[hidden] {

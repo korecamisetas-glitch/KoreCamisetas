@@ -8,16 +8,19 @@
   <meta property="og:title" content="KORE Camisetas" />
   <meta property="og:description" content="Camisetas de fútbol a buen precio. Elegí tu talle y pedí directo por WhatsApp." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E" />
+  <!-- Imagen que aparece al compartir el link (WhatsApp, Instagram, Facebook). Tiene que ser URL completa. -->
+  <meta property="og:image" content="https://korecamisetas.vercel.app/img/kore-share.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" href="img/kore-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/kore-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="logo">KORE <span>Camisetas</span></a>
+      <a href="#" class="logo" aria-label="KORE Camisetas - inicio"><img src="img/kore-wordmark.svg" alt="KORE" width="120" height="34" /></a>
       <nav class="nav">
         <a href="#catalogo">Catálogo</a>
         <a href="#contacto">Contacto</a>
@@ -31,8 +34,9 @@
   <section class="hero">
     <div class="hero-pattern" aria-hidden="true"></div>
     <div class="container hero-inner">
+      <img class="hero-logo" src="img/kore-logo.svg" alt="KORE Camisetas de fútbol" width="1301" height="582" />
       <span class="hero-eyebrow">⚽ Nueva temporada</span>
-      <h1>Las mejores camisetas de fútbol, a un mensaje de distancia</h1>
+      <h1>Las mejores camisetas de fútbol, <em>a un mensaje de distancia</em></h1>
       <p>Elegí tu talle, armá tu pedido y confirmalo directo por WhatsApp. Sin registrarte, sin vueltas.</p>
       <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
     </div>
@@ -56,6 +60,7 @@
 
   <footer id="contacto" class="site-footer">
     <div class="container">
+      <img class="footer-logo" src="img/kore-logo.svg" alt="KORE Camisetas de fútbol" width="1301" height="582" loading="lazy" />
       <p>¿Dudas o pedidos grandes? Encontranos acá:</p>
       <div class="contact-links">
         <a id="footerWhatsapp" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">
