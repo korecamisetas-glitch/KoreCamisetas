@@ -1405,83 +1405,44 @@ a.product-name:hover {
   padding: 15px 12px;
 }
 
-/* Botón principal: pedir por WhatsApp. */
+/* Pedir por WhatsApp: negro con borde y logo verde, para que combine
+   con el negro y amarillo de KORE sin competir con el carrito. */
 .pd-wa {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  gap: 10px;
   width: 100%;
-  padding: 12px 18px 12px 12px;
-  border: none;
-  border-radius: 10px;
-  background: #25d366;
-  color: #062b13;
+  padding: 14px 12px;
+  border: 1.5px solid #25d366;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
   font-family: inherit;
-  text-align: left;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, .18);
-  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.pd-wa svg {
+  width: 20px;
+  height: 20px;
+  color: #25d366;
+  flex-shrink: 0;
 }
 
 .pd-wa:hover {
-  background: #2ee06f;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(37, 211, 102, .28);
+  background: rgba(37, 211, 102, .08);
+  border-color: #2ee06f;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, .12);
 }
 
 .pd-wa:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #25d366;
   outline-offset: 3px;
-}
-
-.pd-wa-icon {
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #062b13;
-  color: #25d366;
-}
-
-.pd-wa-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-.pd-wa-text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.pd-wa-title {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: .3px;
-}
-
-.pd-wa-sub {
-  font-size: .82rem;
-  font-weight: 600;
-  opacity: .8;
-}
-
-.pd-wa-arrow {
-  font-size: 1.3rem;
-  font-weight: 800;
-  transition: transform .2s ease;
-}
-
-.pd-wa:hover .pd-wa-arrow {
-  transform: translateX(4px);
 }
 
 .pd-add:disabled {
