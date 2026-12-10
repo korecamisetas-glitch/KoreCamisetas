@@ -126,5 +126,25 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p6",
+    "name": "RIVER PLATE ANIVERSARIO 125 AÑOS",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873300/bjcnyv3micjz4yoos6eb.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873300/sh5g4pgg6d0kwb9n0wzr.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873301/gnsqrxnrtaxfghng1lrd.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873301/qvykibcyeztxyjgxs2lf.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873302/fgyo8tac1ahypyrs5cyt.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873303/tt1rtvyakee73krnbrrb.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
