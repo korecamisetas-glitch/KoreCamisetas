@@ -266,7 +266,8 @@ async function runAction(body) {
     case "add": {
       const product = cleanProduct(body.product);
       const products = await updateCatalog(
-        (list) => [{ id: nextProductId(list), ...product }, ...list], // la nueva va primera
+        // La nueva va AL FINAL: el catálogo respeta el orden en que se cargan.
+        (list) => [...list, { id: nextProductId(list), ...product }],
         `feat(catalog): agregar ${product.name}`,
       );
       return { products };

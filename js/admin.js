@@ -183,9 +183,28 @@ function logout() {
 // Formulario: fotos
 // ============================================================================
 
+// Windows/Mac NO entregan las fotos en el orden en que hiciste clic: cada
+// sistema las ordena a su manera. Por eso las de una misma tanda se ordenan
+// por nombre de archivo ("natural": 2.jpg antes que 10.jpg). Las fotos del
+// celular se llaman con fecha y hora (IMG_20261209_143015), así quedan en el
+// orden en que se sacaron. Cada tanda nueva se agrega AL FINAL.
+const byFileName = (a, b) =>
+  a.name.localeCompare(b.name, "es", { numeric: true, sensitivity: "base" });
+
 function addPhotos(files) {
-  const images = Array.from(files).filter((f) => f.type.startsWith("image/"));
+  const images = Array.from(files)
+    .filter((f) => f.type.startsWith("image/"))
+    .sort(byFileName);
   images.forEach((file) => state.photos.push({ file, url: URL.createObjectURL(file) }));
+  renderPhotos();
+  renderPreview();
+}
+
+// Mueve una foto de la posición "from" a la posición "to" (arrastrar y soltar).
+function placePhoto(from, to) {
+  if (from === to || from < 0 || to < 0) return;
+  const [photo] = state.photos.splice(from, 1);
+  state.photos.splice(to, 0, photo);
   renderPhotos();
   renderPreview();
 }
@@ -207,8 +226,9 @@ function removePhoto(index) {
 
 function renderPhotos() {
   $("photoList").innerHTML = state.photos.map((p, i) => `
-    <div class="adm-photo">
-      <img src="${p.url}" alt="Foto ${i + 1}" />
+    <div class="adm-photo" draggable="true" data-i="${i}" title="${escapeHtml(p.file.name)}">
+      <img src="${p.url}" alt="Foto ${i + 1}" draggable="false" />
+      <span class="adm-photo-num">${i + 1}</span>
       ${i === 0 ? `<span class="adm-photo-main">Principal</span>` : ""}
       <div class="adm-photo-actions">
         <button type="button" data-act="left" data-i="${i}" aria-label="Mover a la izquierda" ${i === 0 ? "disabled" : ""}>‹</button>
@@ -480,6 +500,35 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (btn.dataset.act === "left") movePhoto(i, -1);
     if (btn.dataset.act === "right") movePhoto(i, 1);
     if (btn.dataset.act === "remove") removePhoto(i);
+  });
+
+  // Arrastrar una miniatura y soltarla sobre otra para cambiar el orden.
+  let dragFrom = null;
+  const photoList = $("photoList");
+  photoList.addEventListener("dragstart", (e) => {
+    const tile = e.target.closest(".adm-photo");
+    if (!tile) return;
+    dragFrom = Number(tile.dataset.i);
+    tile.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", String(dragFrom)); // Firefox lo necesita
+  });
+  photoList.addEventListener("dragover", (e) => {
+    if (dragFrom === null) return;
+    e.preventDefault();
+    photoList.querySelectorAll(".adm-photo").forEach((t) => t.classList.remove("drop-target"));
+    e.target.closest(".adm-photo")?.classList.add("drop-target");
+  });
+  photoList.addEventListener("drop", (e) => {
+    if (dragFrom === null) return;
+    e.preventDefault();
+    e.stopPropagation(); // que no lo tome la zona de "arrastrá fotos acá"
+    const tile = e.target.closest(".adm-photo");
+    if (tile) placePhoto(dragFrom, Number(tile.dataset.i));
+  });
+  photoList.addEventListener("dragend", () => {
+    dragFrom = null;
+    photoList.querySelectorAll(".adm-photo").forEach((t) => t.classList.remove("dragging", "drop-target"));
   });
 
   // --- Talles del formulario ---
