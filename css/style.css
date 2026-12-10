@@ -181,17 +181,22 @@ a {
 }
 
 .hero-eyebrow {
-  display: inline-block;
-  background: rgba(var(--accent-rgb), .09);
-  color: var(--accent);
-  border: 1px solid rgba(var(--accent-rgb), .25);
-  border-radius: 4px;
-  padding: 7px 15px;
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: .8rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+}
+
+.hero-eyebrow .brand-slash {
+  width: 28px;
+  height: 5px;
 }
 
 .hero-logo {
@@ -227,34 +232,82 @@ a {
   line-height: 1.8;
 }
 
-/* BENEFICIOS */
+/* FRANJA AMARILLA (cómo comprar) */
 
-.perks {
-  background: var(--bg-alt);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.ticker {
+  background: var(--accent);
+  color: var(--on-accent);
+  overflow: hidden;
+  padding: 14px 0;
+  /* leve inclinación, como la barrita del logo */
+  transform: skewY(-1.2deg);
+  margin: -8px 0;
+  position: relative;
+  z-index: 2;
 }
 
-.perks-inner {
+.ticker-track {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 45px;
-  padding: 21px 20px;
+  width: max-content; /* el texto acompaña la inclinación de la franja */
+  animation: ticker-scroll 28s linear infinite;
 }
 
-.perk {
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ticker-group li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #d4d4d4;
-  font-size: .82rem;
-  font-weight: 600;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: .5px;
 }
 
-.perk-icon {
-  font-size: 1.2rem;
-  color: var(--accent);
+/* Separador: la barrita inclinada del logo, en negro. */
+.ticker-group li::after {
+  content: "";
+  width: 22px;
+  height: 5px;
+  margin: 0 30px;
+  background: var(--on-accent);
+  transform: skewX(-38deg);
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Si el usuario pidió menos movimiento: franja quieta y centrada. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none !important;
+    width: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ticker-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .ticker-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 6px;
+  }
 }
 
 /* CATALOGO */
@@ -1314,6 +1367,22 @@ a.product-name:hover {
   border-radius: var(--radius);
   font-size: .85rem;
   color: var(--text-muted);
+}
+
+.pd-perks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* La barrita amarilla del logo como viñeta. */
+.pd-perks li::before {
+  content: "";
+  width: 14px;
+  height: 4px;
+  background: var(--accent);
+  transform: skewX(-38deg);
+  flex-shrink: 0;
 }
 
 .pd--sold-out .pd-main img,

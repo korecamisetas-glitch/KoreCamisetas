@@ -126,9 +126,9 @@ function renderDetail(p) {
         </div>
 
         <ul class="pd-perks">
-          <li>🚚 Envío a todo el país</li>
-          <li>🔒 Compra segura</li>
-          <li>💬 Atención directa por WhatsApp</li>
+          <li>Envíos a todo el país</li>
+          <li>Pedís y consultás por WhatsApp</li>
+          <li>Las fotos son de esta camiseta, no de catálogo</li>
         </ul>
       </div>
     </article>`;
