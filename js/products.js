@@ -79,6 +79,29 @@ const PRODUCTS = [
     "badge": "Nuevo"
   },
   {
+    "id": "p4",
+    "name": "Boca Titular 2026",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873154/hhp8um0owigwyevbffah.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873154/kbelydavjcymblohxyps.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873155/nk5yz13cy7y1tm0afalt.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873155/gnbg5qlggoigd6cson0h.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873156/id2un9mqeoehvgrnrka8.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873157/lrjukf02cjxfpqdnvv7b.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873158/d3vbszi4osenxsjeei46.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873158/vqmtafqlz59xzr0oexik.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873159/dkgxzc5z3jefivi9ckjd.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
+  },
+  {
     "id": "p2",
     "name": "Brasil Titular 2026",
     "price": 48000,
@@ -113,29 +136,6 @@ const PRODUCTS = [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873109/t8y8hvhbn8n3ve9snonm.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873109/hhqaywzyvt0eziwekjll.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873110/kywgkilr3efyoh6tj3qj.jpg"
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "badge": "Nuevo"
-  },
-  {
-    "id": "p4",
-    "name": "Boca Titular 2026",
-    "price": 45000,
-    "images": [
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873154/hhp8um0owigwyevbffah.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873154/kbelydavjcymblohxyps.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873155/nk5yz13cy7y1tm0afalt.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873155/gnbg5qlggoigd6cson0h.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873156/id2un9mqeoehvgrnrka8.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873157/lrjukf02cjxfpqdnvv7b.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873158/d3vbszi4osenxsjeei46.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873158/vqmtafqlz59xzr0oexik.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873159/dkgxzc5z3jefivi9ckjd.jpg"
     ],
     "sizes": [
       "S",
