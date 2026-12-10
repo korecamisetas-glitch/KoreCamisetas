@@ -38,5 +38,28 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p2",
+    "name": "Brasil Titual 2026",
+    "price": 48000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873032/edfcibjwkgipqjdxucj2.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873032/b1alvvjz8rzm9kdp7p7z.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873033/bb12lneaqbka42l5pbea.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873034/tqzjyxxzroe7dmknguql.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873035/p1v0jkqszbfchr83whjd.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873035/ev26q8ly5nem4g0bau4i.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873036/pqmf1csyxk3dhirk65wh.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873036/r7ei21dch2szxa499l1w.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873037/sy7ts2w6ee0s67y4kk1q.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
