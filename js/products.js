@@ -169,5 +169,28 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p8",
+    "name": "River Titular 2026",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873461/rfgmr6gfro5vkoptn3qs.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873461/u2nl3zhdg6sh8a1yntp8.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873462/mooy8eejrjp3disul76d.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873462/yv5ybuz8xvtwdq1alxr5.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873463/d8dhj1ccddymhucoiwu8.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873463/hf04h7lxhsxu0g3deekn.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873464/orctohoh3okvk1ufm242.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873464/jcl1xkbqzqvtwziu9rab.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873465/wxrxegslnceqiinrukmf.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
