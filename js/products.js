@@ -105,5 +105,26 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p5",
+    "name": "Noruega Suplente 2026",
+    "price": 48000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873244/meckjy3h1bebginhs4gf.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873244/rwpaqqmxm8fre28xgqtv.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873245/s7g9hox3llboq9gcyyz0.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873246/turgvxj6phohgckc5rws.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873246/vm2noa15affr3iopvydf.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873247/pnzvgn4sh9mwdralj6f2.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873248/ir4izbojaq6cbzxltwgw.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
