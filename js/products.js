@@ -146,5 +146,28 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p7",
+    "name": "River suplente 2026",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873366/sl6zab5loxtjleeevaus.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873366/uc8teoiy4d3ywu0lqkl2.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873367/wqfj2pva2ymiz75bqxoi.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873367/gptsb5fwqqv3jfivcrva.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873368/hfjtb6dq4gsylnriqphw.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873368/eqqk5sd5ivtfylt9yw1d.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873369/igwxw7ookzyzeceisdxh.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873369/yrmy90r049exiec8ep6v.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873370/zkqnxaowwp69szcrxtxk.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
