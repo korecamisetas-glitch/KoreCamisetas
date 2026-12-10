@@ -16,4 +16,27 @@
 //   "description" texto de la página de detalle (opcional).
 //   "sizes"       talles CON STOCK. Vacío [] = se muestra "Agotado".
 //   "badge"       etiqueta opcional: "Nuevo", "Más vendida", "Oferta".
-const PRODUCTS = [];
+const PRODUCTS = [
+  {
+    "id": "p1",
+    "name": "Argentina suplente MUNDIAL 2006 - Messi",
+    "price": 48000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872494/xtm3xqbgmkxfjcpanv9s.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872495/siejod1dkdsx6cr6akfx.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872495/hy0cj511w68ylwfmcvuq.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872496/r3wiucpc1dhqxpmakwcx.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872496/eoalswv9twyblo3r78iy.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872497/ebtwfcplyjpz9soel5wk.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872497/vg2d6pieor3idsimnexj.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872498/sqbuyxgyefikggxaaw9r.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
+  }
+];
