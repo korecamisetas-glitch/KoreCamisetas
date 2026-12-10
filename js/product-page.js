@@ -120,7 +120,7 @@ function renderDetail(p) {
           <button type="button" id="pdAdd" class="btn btn-add pd-add" ${soldOut ? "disabled" : ""}>
             ${soldOut ? "Sin stock" : "Elegí tu talle"}
           </button>
-          <button type="button" id="pdWhatsapp" class="pd-wa">
+          <button type="button" id="pdWhatsapp" class="wa-btn">
             ${WA_ICON}
             <span>${soldOut ? "Consultar por WhatsApp" : "Pedir por WhatsApp"}</span>
           </button>

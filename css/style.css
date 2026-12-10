@@ -1405,9 +1405,9 @@ a.product-name:hover {
   padding: 15px 12px;
 }
 
-/* Pedir por WhatsApp: negro con borde y logo verde, para que combine
-   con el negro y amarillo de KORE sin competir con el carrito. */
-.pd-wa {
+/* Botón de WhatsApp (página de cada camiseta y carrito): negro con borde y
+   logo verde, para que combine con el negro y amarillo de KORE. */
+.wa-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1427,20 +1427,30 @@ a.product-name:hover {
   transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
-.pd-wa svg {
+.wa-btn svg {
   width: 20px;
   height: 20px;
   color: #25d366;
   flex-shrink: 0;
 }
 
-.pd-wa:hover {
+.wa-btn:hover:not(:disabled) {
   background: rgba(37, 211, 102, .08);
   border-color: #2ee06f;
   box-shadow: 0 0 0 3px rgba(37, 211, 102, .12);
 }
 
-.pd-wa:focus-visible {
+.wa-btn:disabled {
+  border-color: var(--border);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.wa-btn:disabled svg {
+  color: var(--text-muted);
+}
+
+.wa-btn:focus-visible {
   outline: 2px solid #25d366;
   outline-offset: 3px;
 }
