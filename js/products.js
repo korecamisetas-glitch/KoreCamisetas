@@ -58,6 +58,27 @@ const PRODUCTS = [
     "badge": "Nuevo"
   },
   {
+    "id": "p5",
+    "name": "Noruega Suplente 2026",
+    "price": 48000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873244/meckjy3h1bebginhs4gf.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873244/rwpaqqmxm8fre28xgqtv.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873245/s7g9hox3llboq9gcyyz0.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873246/turgvxj6phohgckc5rws.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873246/vm2noa15affr3iopvydf.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873247/pnzvgn4sh9mwdralj6f2.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873248/ir4izbojaq6cbzxltwgw.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
+  },
+  {
     "id": "p2",
     "name": "Brasil Titual 2026",
     "price": 48000,
@@ -115,27 +136,6 @@ const PRODUCTS = [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873158/d3vbszi4osenxsjeei46.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873158/vqmtafqlz59xzr0oexik.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873159/dkgxzc5z3jefivi9ckjd.jpg"
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "badge": "Nuevo"
-  },
-  {
-    "id": "p5",
-    "name": "Noruega Suplente 2026",
-    "price": 48000,
-    "images": [
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873244/meckjy3h1bebginhs4gf.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873244/rwpaqqmxm8fre28xgqtv.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873245/s7g9hox3llboq9gcyyz0.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873246/turgvxj6phohgckc5rws.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873246/vm2noa15affr3iopvydf.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873247/pnzvgn4sh9mwdralj6f2.jpg",
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873248/ir4izbojaq6cbzxltwgw.jpg"
     ],
     "sizes": [
       "S",
