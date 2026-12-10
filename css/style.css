@@ -63,7 +63,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 17px 24px;
+  padding: 10px 24px;
   gap: 20px;
 }
 
@@ -76,8 +76,9 @@ a {
 
 .logo img {
   display: block;
-  height: 34px;
-  width: auto;
+  height: 52px;
+  width: 52px;
+  border-radius: 50%; /* el ícono trae fondo negro cuadrado */
   transition: transform .2s ease;
 }
 
@@ -900,7 +901,8 @@ a {
   }
 
   .logo img {
-    height: 28px;
+    height: 44px;
+    width: 44px;
   }
 
   .nav {
