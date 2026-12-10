@@ -13,6 +13,7 @@
 //   { action: "login", email, password }      → { session }
 //   { action: "list" }                         → { products }
 //   { action: "add", product }                 → { products }
+//   { action: "update", id, product }          → { products }
 //   { action: "stock", id, sizes }             → { products }
 //   { action: "delete", id }                   → { products }
 // Todas menos "login" necesitan el header  Authorization: Bearer <session>
@@ -270,6 +271,18 @@ async function runAction(body) {
         (list) => [...list, { id: nextProductId(list), ...product }],
         `feat(catalog): agregar ${product.name}`,
       );
+      return { products };
+    }
+
+    case "update": {
+      // Reemplaza los datos de una camiseta, manteniendo su id y su lugar en el catálogo.
+      const product = cleanProduct(body.product);
+      const products = await updateCatalog((list) => {
+        const index = list.findIndex((x) => x.id === body.id);
+        if (index === -1) throw new HttpError(404, "Esa camiseta ya no existe.");
+        list[index] = { id: body.id, ...product };
+        return list;
+      }, `chore(catalog): editar ${product.name}`);
       return { products };
     }
 

@@ -23,8 +23,12 @@ const EMAIL_STORAGE_KEY = "kore-admin-email";
 const state = {
   session: null,
   catalog: [],        // última versión que devolvió el servidor
-  photos: [],         // [{ file, url }] fotos elegidas para la camiseta nueva
+  // Fotos del formulario, en orden. Dos tipos:
+  //   { file, url }      foto nueva de la compu (url = vista previa local)
+  //   { file: null, url } foto ya publicada en Cloudinary (al editar)
+  photos: [],
   formSizes: new Set(ALL_SIZES),
+  editingId: null,    // id de la camiseta que se está editando (null = nueva)
   busy: false,
 };
 
@@ -218,7 +222,7 @@ function movePhoto(index, delta) {
 }
 
 function removePhoto(index) {
-  URL.revokeObjectURL(state.photos[index].url);
+  if (state.photos[index].file) URL.revokeObjectURL(state.photos[index].url);
   state.photos.splice(index, 1);
   renderPhotos();
   renderPreview();
@@ -226,8 +230,8 @@ function removePhoto(index) {
 
 function renderPhotos() {
   $("photoList").innerHTML = state.photos.map((p, i) => `
-    <div class="adm-photo" draggable="true" data-i="${i}" title="${escapeHtml(p.file.name)}">
-      <img src="${p.url}" alt="Foto ${i + 1}" draggable="false" />
+    <div class="adm-photo" draggable="true" data-i="${i}" title="${escapeHtml(p.file ? p.file.name : "Foto ya publicada")}">
+      <img src="${p.file ? p.url : thumbUrl(p.url)}" alt="Foto ${i + 1}" draggable="false" />
       <span class="adm-photo-num">${i + 1}</span>
       ${i === 0 ? `<span class="adm-photo-main">Principal</span>` : ""}
       <div class="adm-photo-actions">
@@ -295,12 +299,51 @@ function setProgress(text) {
 function resetForm() {
   $("productForm").reset();
   $("fieldBadge").value = "Nuevo";
-  state.photos.forEach((p) => URL.revokeObjectURL(p.url));
+  state.photos.forEach((p) => { if (p.file) URL.revokeObjectURL(p.url); });
   state.photos = [];
   state.formSizes = new Set(ALL_SIZES);
+  state.editingId = null;
+  showError("formError", "");
+  setFormMode();
   renderPhotos();
   renderFormSizes();
   renderPreview();
+}
+
+// Cambia títulos y botones según si estás creando o editando.
+function setFormMode() {
+  const editing = state.editingId !== null;
+  const product = state.catalog.find((p) => p.id === state.editingId);
+  $("formTitle").textContent = editing ? `✏️ Editando: ${product?.name || ""}` : "➕ Nueva camiseta";
+  $("publishBtn").textContent = editing ? "💾 Guardar cambios" : "🚀 Publicar en la tienda";
+  $("cancelEditBtn").hidden = !editing;
+  $("productForm").classList.toggle("adm-form--editing", editing);
+  document.querySelectorAll(".adm-item").forEach((el) => {
+    el.classList.toggle("adm-item--editing", el.dataset.id === state.editingId);
+  });
+}
+
+// Carga una camiseta publicada en el formulario para editarla.
+function startEdit(id) {
+  const p = state.catalog.find((x) => x.id === id);
+  if (!p) return;
+  if (state.photos.some((ph) => ph.file) && state.editingId !== id &&
+      !confirm("Tenés fotos nuevas cargadas en el formulario. ¿Descartarlas y editar esta camiseta?")) return;
+
+  resetForm();
+  state.editingId = id;
+  $("fieldName").value = p.name;
+  $("fieldPrice").value = p.price;
+  $("fieldBadge").value = p.badge || "";
+  $("fieldDescription").value = p.description || "";
+  state.photos = productImages(p).map((url) => ({ file: null, url }));
+  state.formSizes = new Set(p.sizes);
+
+  setFormMode();
+  renderPhotos();
+  renderFormSizes();
+  renderPreview();
+  $("productForm").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 async function publish(e) {
@@ -315,21 +358,36 @@ async function publish(e) {
   state.busy = true;
   $("publishBtn").disabled = true;
 
+  const editingId = state.editingId;
+
   try {
+    // Solo se suben las fotos nuevas; las ya publicadas mantienen su URL.
+    // El orden final es el de las miniaturas.
+    const toUpload = state.photos.filter((p) => p.file).length;
+    let uploaded = 0;
     const images = [];
-    for (let i = 0; i < state.photos.length; i++) {
-      setProgress(`📤 Subiendo foto ${i + 1} de ${state.photos.length}…`);
-      images.push(await uploadToCloudinary(state.photos[i].file));
+    for (const photo of state.photos) {
+      if (photo.file) {
+        uploaded++;
+        setProgress(`📤 Subiendo foto ${uploaded} de ${toUpload}…`);
+        images.push(await uploadToCloudinary(photo.file));
+      } else {
+        images.push(photo.url);
+      }
     }
 
-    setProgress("💾 Publicando en la tienda…");
-    const { products } = await api("add", { product: { ...f, images } });
+    setProgress(editingId ? "💾 Guardando cambios…" : "💾 Publicando en la tienda…");
+    const { products } = editingId
+      ? await api("update", { id: editingId, product: { ...f, images } })
+      : await api("add", { product: { ...f, images } });
     state.catalog = products;
 
     resetForm();
     renderCatalog();
     setProgress("");
-    toast(`✅ ¡Publicada! "${f.name}" aparece en la tienda en 1-2 minutos.`);
+    toast(editingId
+      ? `✅ ¡Cambios guardados! "${f.name}" se actualiza en la tienda en 1-2 minutos.`
+      : `✅ ¡Publicada! "${f.name}" aparece en la tienda en 1-2 minutos.`);
   } catch (err) {
     setProgress("");
     showError("formError", err.message || "Algo falló. Probá de nuevo.");
@@ -380,10 +438,15 @@ function renderCatalog() {
         </div>
         <div class="adm-item-actions">
           <button type="button" class="btn btn-add adm-save" hidden>Guardar stock</button>
+          <button type="button" class="adm-edit" title="Editar" aria-label="Editar ${escapeHtml(p.name)}">✏️</button>
           <button type="button" class="adm-delete" aria-label="Borrar ${escapeHtml(p.name)}">🗑</button>
         </div>
       </div>`;
   }).join("");
+
+  // Si se estaba editando una camiseta que ya no existe, volvemos a "Nueva".
+  if (state.editingId && !state.catalog.some((p) => p.id === state.editingId)) resetForm();
+  setFormMode(); // remarca la camiseta en edición después de redibujar la lista
 }
 
 function itemSelectedSizes(item) {
@@ -563,8 +626,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     if (e.target.closest(".adm-save")) return saveStock(item);
+    if (e.target.closest(".adm-edit")) return startEdit(item.dataset.id);
     if (e.target.closest(".adm-delete")) return deleteProduct(item);
   });
+
+  $("cancelEditBtn").addEventListener("click", resetForm);
 
   $("refreshBtn").addEventListener("click", refreshCatalog);
 
