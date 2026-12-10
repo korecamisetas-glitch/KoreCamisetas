@@ -180,8 +180,8 @@ a {
      amarillo de KORE arriba. En compu la imagen va a lo ancho (se ven los
      cuatro) y su borde de abajo se funde con el negro de la página. */
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .20), transparent 60%),
-    linear-gradient(180deg, rgba(10,10,10,.62) 0%, rgba(10,10,10,.72) 100%),
+    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .12), transparent 60%),
+    linear-gradient(180deg, rgba(10,10,10,.30) 0%, rgba(10,10,10,.50) 100%),
     linear-gradient(180deg, transparent 45%, var(--bg) 100%) top / 100% 32.1vw no-repeat,
     url("../img/hero-players.jpg") top / 100% auto no-repeat,
     var(--bg);
@@ -191,8 +191,8 @@ a {
 @media (max-width: 768px) {
   .hero {
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .20), transparent 60%),
-      linear-gradient(180deg, rgba(10,10,10,.62) 0%, rgba(10,10,10,.75) 35%, var(--bg) 62%),
+      radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .12), transparent 60%),
+      linear-gradient(180deg, rgba(10,10,10,.32) 0%, rgba(10,10,10,.55) 38%, var(--bg) 66%),
       url("../img/hero-players.jpg") center top / auto 480px no-repeat,
       var(--bg);
   }
@@ -238,7 +238,8 @@ a {
   width: min(520px, 86%);
   height: auto;
   margin: 0 auto 34px;
-  filter: drop-shadow(0 10px 30px rgba(var(--accent-rgb), .12));
+  /* sombra oscura para que el logo se lea encima de los jugadores */
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .75)) drop-shadow(0 10px 30px rgba(var(--accent-rgb), .12));
 }
 
 .hero h1 {
