@@ -176,15 +176,27 @@ a {
   padding: 105px 0 90px;
   text-align: center;
   overflow: hidden;
+  /* Foto de estadio (CC0, Wikimedia Commons / Unsplash, Mario Klassen), en blanco
+     y negro, oscurecida y con el brillo amarillo de KORE. Abajo se funde con la
+     página para que no haya corte. */
+  --hero-photo: url("../img/hero-stadium.jpg");
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .13), transparent 55%),
-    linear-gradient(180deg, #161616 0%, var(--bg) 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .22), transparent 60%),
+    linear-gradient(180deg, rgba(10,10,10,.70) 0%, rgba(10,10,10,.78) 55%, var(--bg) 100%),
+    var(--hero-photo) center 35% / cover no-repeat,
+    var(--bg);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    --hero-photo: url("../img/hero-stadium-sm.jpg");
+  }
 }
 
 .hero-pattern {
   position: absolute;
   inset: 0;
-  opacity: .07;
+  opacity: .04;
   background-image:
     linear-gradient(135deg, transparent 45%, var(--accent) 45.5%, transparent 46%),
     linear-gradient(45deg, transparent 45%, var(--accent) 45.5%, transparent 46%);
