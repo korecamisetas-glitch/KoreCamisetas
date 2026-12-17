@@ -328,5 +328,30 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p15",
+    "name": "ATLETICO MADRID tercera 2026/27",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541980/e8iuraid1waaheen7okw.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541981/czzaowa12t2dtincfqhj.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541982/r0acjpzln9saprcygfef.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541982/euhtyphguxewubfyhxdj.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541983/bxfyqvbxhitpovayspjb.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541984/mpt4ackfy3dehqtugxg3.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541984/udihp894avieaqmtw7ax.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541985/msgq1bf8gfvrm9jvb3ud.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541986/lksd58fxgsytil5xnm26.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541986/arm5et1kaosh14gdwfpn.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541987/tbjmatpzzyn35fnljihq.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
