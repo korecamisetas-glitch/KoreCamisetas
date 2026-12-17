@@ -226,13 +226,18 @@ function nextProductId(products) {
 // Validación (nunca confiar en lo que manda el navegador)
 // ---------------------------------------------------------------------------
 
+// "BOCA titular 2026" → "Boca Titular 2026". Números y signos quedan igual.
+function titleCase(text) {
+  return text.replace(/\p{L}+/gu, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
+}
+
 function cleanSizes(sizes) {
   if (!Array.isArray(sizes)) throw new HttpError(400, "Talles inválidos.");
   return ALL_SIZES.filter((s) => sizes.includes(s));
 }
 
 function cleanProduct(input) {
-  const name = String(input?.name || "").trim().slice(0, 90);
+  const name = titleCase(String(input?.name || "").trim().replace(/\s+/g, " ")).slice(0, 90);
   const price = Math.round(Number(input?.price));
   const description = String(input?.description || "").trim().slice(0, 2000);
   const badge = String(input?.badge || "");

@@ -255,9 +255,14 @@ function renderFormSizes() {
   $("formSizes").innerHTML = sizeChipsHtml(state.formSizes);
 }
 
+// Igual que en api/admin.js: "BOCA titular 2026" → "Boca Titular 2026".
+function titleCase(text) {
+  return text.replace(/\p{L}+/gu, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
+}
+
 function readForm() {
   return {
-    name: $("fieldName").value.trim(),
+    name: titleCase($("fieldName").value.trim().replace(/\s+/g, " ")),
     price: Number($("fieldPrice").value),
     badge: $("fieldBadge").value,
     description: $("fieldDescription").value.trim(),
