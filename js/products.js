@@ -254,5 +254,29 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p12",
+    "name": "NAPOLI TITULAR 2026/27 - De Bruyne",
+    "price": 46000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540813/cf5vs3igkpql4c1walkv.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540814/j9ddjlfdvh1cskicr4db.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540814/fmit1doxrhqfofhkmee8.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540815/d1g2vgjyclggxptmjgr8.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540816/lxdvzpzewixygrbymwnd.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540816/imswmxmuvkeszspoh5by.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540817/fdpo7uwroxi0xxrfvpq4.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540818/oxnw9ho1n9femrtubf6s.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540818/wq2pj9a6fl7iuuacljxt.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540819/g4gm12rzdsbtitmchnuz.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
