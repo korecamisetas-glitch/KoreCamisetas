@@ -238,8 +238,8 @@ const PRODUCTS = [
     "name": "INTER titular 2026/27",
     "price": 46000,
     "images": [
-      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540638/ghsx72ok0ei6czsviyok.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540638/qcdky0iwgaqj682qgds3.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540638/ghsx72ok0ei6czsviyok.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540639/xvaldqpd25soj7hs2rwq.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540640/wv3vbjnxa2bumgwnnho1.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540640/dq7cwjrrjrtqj8twnbvk.jpg",
