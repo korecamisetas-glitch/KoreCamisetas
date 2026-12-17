@@ -378,5 +378,23 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p17",
+    "name": "LIVERPOOL suplente 2026/27",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542500/urthlwoklamaob2asr4w.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542501/b4kgeiojgmdftcabwrdq.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542503/omtf3pmvrhd5wxarusl7.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542505/fovzwmlkvvnmwd2est0u.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
