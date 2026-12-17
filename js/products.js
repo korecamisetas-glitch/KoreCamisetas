@@ -279,5 +279,29 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p13",
+    "name": "BOCA tercera equipacion 1998/99",
+    "price": 48000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541603/wizlzlwwhbgv2lendhe6.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541603/vjgzl8mj60s375rz0plk.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541604/dkvx4wxrmpjia4opy1lv.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541605/dwmoar8fabviqvfqwpni.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541605/bpbuakvlulbrmyhgg76w.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541606/sczl9nlsdha9agnicw6h.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541606/lmw4la8fuag9rkshjy52.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541607/him9ywixlirefupxkeie.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541607/msebukqwqjcf71tzxjwv.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541608/ql1nzcnvrmuhbhfofp34.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
