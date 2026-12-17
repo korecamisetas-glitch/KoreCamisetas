@@ -20,7 +20,7 @@
 const PRODUCTS = [
   {
     "id": "p1",
-    "name": "Argentina suplente MUNDIAL 2006 - Messi",
+    "name": "Argentina Suplente Mundial 2006 - Messi",
     "price": 48000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796872498/sqbuyxgyefikggxaaw9r.jpg",
@@ -43,7 +43,7 @@ const PRODUCTS = [
   },
   {
     "id": "p9",
-    "name": "Argentina Titular MUNDIAL 2006 - Messi",
+    "name": "Argentina Titular Mundial 2006 - Messi",
     "price": 48000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873560/xu6x8s60pco1klzz3ooc.jpg",
@@ -151,7 +151,7 @@ const PRODUCTS = [
   },
   {
     "id": "p6",
-    "name": "RIVER PLATE ANIVERSARIO 125 AÑOS",
+    "name": "River Plate Aniversario 125 Años",
     "price": 45000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873300/bjcnyv3micjz4yoos6eb.jpg",
@@ -171,7 +171,7 @@ const PRODUCTS = [
   },
   {
     "id": "p7",
-    "name": "River suplente 2026",
+    "name": "River Suplente 2026",
     "price": 45000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873366/sl6zab5loxtjleeevaus.jpg",
@@ -217,7 +217,7 @@ const PRODUCTS = [
   },
   {
     "id": "p10",
-    "name": "CORINTHIANS suplente 2026/27",
+    "name": "Corinthians Suplente 2026/27",
     "price": 46000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540480/onch9qlzzgny1x94qej8.jpg",
@@ -239,7 +239,7 @@ const PRODUCTS = [
   },
   {
     "id": "p11",
-    "name": "INTER titular 2026/27",
+    "name": "Inter Titular 2026/27",
     "price": 46000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540638/qcdky0iwgaqj682qgds3.jpg",
@@ -261,7 +261,7 @@ const PRODUCTS = [
   },
   {
     "id": "p12",
-    "name": "NAPOLI TITULAR 2026/27 - De Bruyne",
+    "name": "Napoli Titular 2026/27 - De Bruyne",
     "price": 46000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540813/cf5vs3igkpql4c1walkv.jpg",
@@ -285,7 +285,7 @@ const PRODUCTS = [
   },
   {
     "id": "p13",
-    "name": "BOCA tercera equipacion 1998/99",
+    "name": "Boca Tercera Equipacion 1998/99",
     "price": 48000,
     "retro": true,
     "images": [
@@ -310,7 +310,7 @@ const PRODUCTS = [
   },
   {
     "id": "p14",
-    "name": "BOCA TITULAR 1995/96",
+    "name": "Boca Titular 1995/96",
     "price": 48000,
     "retro": true,
     "images": [
@@ -336,7 +336,7 @@ const PRODUCTS = [
   },
   {
     "id": "p15",
-    "name": "ATLETICO MADRID tercera 2026/27",
+    "name": "Atletico Madrid Tercera 2026/27",
     "price": 45000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541980/e8iuraid1waaheen7okw.jpg",
@@ -361,7 +361,7 @@ const PRODUCTS = [
   },
   {
     "id": "p16",
-    "name": "MANCHESTER CITY titular 2026/27",
+    "name": "Manchester City Titular 2026/27",
     "price": 45000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542140/fiobhsy0bmqefzddqhbj.jpg",
@@ -386,7 +386,7 @@ const PRODUCTS = [
   },
   {
     "id": "p17",
-    "name": "LIVERPOOL suplente 2026/27",
+    "name": "Liverpool Suplente 2026/27",
     "price": 45000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542500/urthlwoklamaob2asr4w.jpg",
@@ -404,7 +404,7 @@ const PRODUCTS = [
   },
   {
     "id": "p18",
-    "name": "REAL MADRID tercera 2026/27",
+    "name": "Real Madrid Tercera 2026/27",
     "price": 45000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542789/e9pdcvpckkwwj8vu8ymg.jpg",
@@ -422,7 +422,7 @@ const PRODUCTS = [
   },
   {
     "id": "p19",
-    "name": "CORINTHIANS titular 2026/27 - Depay",
+    "name": "Corinthians Titular 2026/27 - Depay",
     "price": 46000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542968/e92ubin1sxukr92oiawu.jpg",
@@ -440,7 +440,7 @@ const PRODUCTS = [
   },
   {
     "id": "p20",
-    "name": "BAYERN MUNICH suplente 2026/27",
+    "name": "Bayern Munich Suplente 2026/27",
     "price": 45000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543104/nvrfpzghmezaekngdwco.jpg",
@@ -458,7 +458,7 @@ const PRODUCTS = [
   },
   {
     "id": "p21",
-    "name": "INTER MILAN retro 2010",
+    "name": "Inter Milan Retro 2010",
     "price": 48000,
     "retro": true,
     "images": [
