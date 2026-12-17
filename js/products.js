@@ -210,5 +210,27 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p10",
+    "name": "CORINTHIANS suplente 2026/27",
+    "price": 46000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540480/onch9qlzzgny1x94qej8.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540481/wvdaubxdzkieahgbzokk.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540481/p2votary1aoss4k3nv15.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540482/mvpm7c7syjujy4j68a4b.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540483/udmtrpenlkuojrjhx2tl.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540484/lurxh6kynqxp0t6thq8z.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540484/kaxb1ose58srgwajbnjj.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797540485/za1wwtxj6bhgby9kpwk0.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
