@@ -261,6 +261,7 @@ function readForm() {
     price: Number($("fieldPrice").value),
     badge: $("fieldBadge").value,
     description: $("fieldDescription").value.trim(),
+    retro: $("fieldRetro").checked,
     sizes: ALL_SIZES.filter((s) => state.formSizes.has(s)),
   };
 }
@@ -334,6 +335,7 @@ function startEdit(id) {
   $("fieldPrice").value = p.price;
   $("fieldBadge").value = p.badge || "";
   $("fieldDescription").value = p.description || "";
+  $("fieldRetro").checked = p.retro === true;
   state.photos = productImages(p).map((url) => ({ file: null, url }));
   state.formSizes = new Set(p.sizes);
 
@@ -437,6 +439,7 @@ function renderCatalog() {
             · ${imgs.length} foto${imgs.length === 1 ? "" : "s"}
             ${soldOut ? `· <span class="adm-tag-out">Agotada</span>` : ""}
             ${p.badge ? `· <span class="adm-tag">${escapeHtml(p.badge)}</span>` : ""}
+            ${p.retro ? `· <span class="adm-tag adm-tag--retro">Retro</span>` : ""}
           </span>
           <div class="adm-sizes adm-sizes--sm">${sizeChipsHtml(new Set(p.sizes))}</div>
         </div>

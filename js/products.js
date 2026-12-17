@@ -16,6 +16,7 @@
 //   "description" texto de la página de detalle (opcional).
 //   "sizes"       talles CON STOCK. Vacío [] = se muestra "Agotado".
 //   "badge"       etiqueta opcional: "Nuevo", "Más vendida", "Oferta".
+//   "retro"       true = aparece en la pestaña "Retro" del catálogo (opcional).
 const PRODUCTS = [
   {
     "id": "p1",
@@ -37,7 +38,8 @@ const PRODUCTS = [
       "L",
       "XL"
     ],
-    "badge": "Nuevo"
+    "badge": "Nuevo",
+    "retro": true
   },
   {
     "id": "p9",
@@ -55,7 +57,8 @@ const PRODUCTS = [
       "L",
       "XL"
     ],
-    "badge": "Nuevo"
+    "badge": "Nuevo",
+    "retro": true
   },
   {
     "id": "p5",

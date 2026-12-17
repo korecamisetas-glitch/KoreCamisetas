@@ -409,6 +409,47 @@ a {
   border-color: var(--accent);
 }
 
+/* Pestañas del catálogo: Todas / Retro / Temporada */
+.catalog-tabs {
+  display: flex;
+  gap: 8px;
+  margin: -8px 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.catalog-tabs[hidden] {
+  display: none;
+}
+
+.catalog-tab {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-family: var(--font-display);
+  font-size: .82rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.catalog-tab:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.catalog-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
 /* PRODUCTOS */
 
 .product-grid {

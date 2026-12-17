@@ -23,6 +23,7 @@
       <a href="#" class="logo" aria-label="KORE Camisetas - inicio"><img src="img/kore-wordmark.svg" alt="KORE" width="120" height="34" /></a>
       <nav class="nav">
         <a href="#catalogo">Catálogo</a>
+        <a href="#retro">Retro</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <div class="header-actions">
@@ -73,6 +74,11 @@
     <div class="section-head">
       <h2 class="section-title">Catálogo</h2>
       <button id="sizeGuideBtn" class="link-btn">📏 Guía de talles</button>
+    </div>
+    <div id="catalogTabs" class="catalog-tabs" role="tablist" aria-label="Filtrar camisetas" hidden>
+      <button type="button" class="catalog-tab" role="tab" data-filter="todas">Todas</button>
+      <button type="button" class="catalog-tab" role="tab" data-filter="retro">Retro</button>
+      <button type="button" class="catalog-tab" role="tab" data-filter="temporada">Temporada</button>
     </div>
     <div id="productGrid" class="product-grid"></div>
   </main>

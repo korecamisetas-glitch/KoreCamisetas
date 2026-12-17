@@ -745,6 +745,48 @@ textarea.adm-input {
   color: #f87171;
 }
 
+.adm-tag--retro {
+  color: var(--accent);
+}
+
+/* Casilla "Camiseta retro" del formulario */
+.adm-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+
+.adm-check:hover,
+.adm-check:has(input:checked) {
+  border-color: var(--accent);
+}
+
+.adm-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.adm-check span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: .9rem;
+}
+
+.adm-check small {
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+
 .adm-item-actions {
   display: flex;
   align-items: center;

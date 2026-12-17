@@ -49,6 +49,7 @@ const CATALOG_HEADER = `// Catálogo de KORE Camisetas.
 //   "description" texto de la página de detalle (opcional).
 //   "sizes"       talles CON STOCK. Vacío [] = se muestra "Agotado".
 //   "badge"       etiqueta opcional: "Nuevo", "Más vendida", "Oferta".
+//   "retro"       true = aparece en la pestaña "Retro" del catálogo (opcional).
 `;
 
 class HttpError extends Error {
@@ -235,6 +236,7 @@ function cleanProduct(input) {
   const price = Math.round(Number(input?.price));
   const description = String(input?.description || "").trim().slice(0, 2000);
   const badge = String(input?.badge || "");
+  const retro = input?.retro === true;
   const images = Array.isArray(input?.images) ? input.images : [];
 
   if (!name) throw new HttpError(400, "Falta el nombre.");
@@ -253,6 +255,7 @@ function cleanProduct(input) {
   if (description) product.description = description;
   product.sizes = sizes;
   if (badge) product.badge = badge;
+  if (retro) product.retro = true;
   return product;
 }
 

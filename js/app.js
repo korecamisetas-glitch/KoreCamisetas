@@ -75,6 +75,73 @@ function productControls(p) {
     <button class="btn btn-add" data-id="${p.id}">Agregar</button>`;
 }
 
+// --- Pestañas del catálogo: Todas / Retro / Temporada ---
+// "retro": true en products.js (casilla "Camiseta retro" del admin).
+const CATALOG_FILTERS = {
+  todas: () => true,
+  retro: (p) => p.retro === true,
+  temporada: (p) => p.retro !== true,
+};
+let catalogFilter = "todas";
+
+// El link #retro (menú de arriba, o compartido por Instagram/WhatsApp)
+// abre el catálogo ya filtrado.
+function filterFromHash() {
+  const name = location.hash.slice(1);
+  return CATALOG_FILTERS[name] && name !== "todas" ? name : null;
+}
+
+function setCatalogFilter(name) {
+  catalogFilter = CATALOG_FILTERS[name] ? name : "todas";
+  document.querySelectorAll(".catalog-tab").forEach((tab) => {
+    const active = tab.dataset.filter === catalogFilter;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
+  renderProducts();
+}
+
+function initCatalogTabs() {
+  const tabs = document.getElementById("catalogTabs");
+  if (!tabs) return;
+  tabs.hidden = PRODUCTS.length === 0;
+
+  tabs.querySelectorAll(".catalog-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const name = tab.dataset.filter;
+      // Actualiza la dirección sin saltar, así se puede copiar y compartir.
+      history.replaceState(null, "", name === "todas" ? location.pathname + location.search : `#${name}`);
+      setCatalogFilter(name);
+    });
+  });
+
+  const showFiltered = (name) => {
+    setCatalogFilter(name);
+    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Link "Retro" del menú: filtra y baja al catálogo (aunque ya esté en #retro).
+  document.querySelectorAll('a[href="#retro"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      history.replaceState(null, "", "#retro");
+      showFiltered("retro");
+    });
+  });
+  // "Catálogo" y "Ver catálogo" muestran todas otra vez.
+  document.querySelectorAll('a[href="#catalogo"]').forEach((link) => {
+    link.addEventListener("click", () => setCatalogFilter("todas"));
+  });
+  window.addEventListener("hashchange", () => {
+    const name = filterFromHash();
+    if (name) showFiltered(name);
+  });
+
+  const initial = filterFromHash();
+  if (initial) showFiltered(initial);
+  else setCatalogFilter("todas");
+}
+
 function renderProducts() {
   const grid = document.getElementById("productGrid");
   if (!grid) return; // en producto.html no hay grilla de catálogo
@@ -89,7 +156,17 @@ function renderProducts() {
     return;
   }
 
-  grid.innerHTML = PRODUCTS.map((p) => {
+  const visible = PRODUCTS.filter(CATALOG_FILTERS[catalogFilter]);
+  if (visible.length === 0) {
+    grid.innerHTML = `
+      <div class="catalog-empty">
+        <p class="catalog-empty-title">Estamos sumando camisetas a esta sección</p>
+        <p>Escribinos por WhatsApp y te contamos cuáles tenemos disponibles.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = visible.map((p) => {
     const soldOut = p.sizes.length === 0;
     const badge = soldOut ? "Agotado" : p.badge;
     return `
@@ -315,7 +392,8 @@ function sendOrderToWhatsapp() {
 
 // --- Init ---
 document.addEventListener("DOMContentLoaded", () => {
-  renderProducts();
+  renderProducts();  // producto.html: no hace nada; index.html: lo redibuja initCatalogTabs
+  initCatalogTabs();
   renderCart();
 
   document.getElementById("cartBtn").addEventListener("click", openCart);
