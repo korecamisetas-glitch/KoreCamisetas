@@ -396,5 +396,23 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p18",
+    "name": "REAL MADRID tercera 2026/27",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542789/e9pdcvpckkwwj8vu8ymg.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542790/b5xz6fvm22rkm6xhcijy.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542790/igagjqlq20h1aerzc1to.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542791/ax7imxuyrnquyhxchgrk.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
