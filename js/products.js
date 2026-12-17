@@ -287,6 +287,7 @@ const PRODUCTS = [
     "id": "p13",
     "name": "BOCA tercera equipacion 1998/99",
     "price": 48000,
+    "retro": true,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541603/wizlzlwwhbgv2lendhe6.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541603/vjgzl8mj60s375rz0plk.jpg",
@@ -311,6 +312,7 @@ const PRODUCTS = [
     "id": "p14",
     "name": "BOCA TITULAR 1995/96",
     "price": 48000,
+    "retro": true,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541779/txqcijybsytbwdypyfu4.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541779/njtqfmxibkydwjuuwvli.jpg",
@@ -456,8 +458,9 @@ const PRODUCTS = [
   },
   {
     "id": "p21",
-    "name": "NTER MILAN retro 2010",
+    "name": "INTER MILAN retro 2010",
     "price": 48000,
+    "retro": true,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543247/tvpt0aqghvs3gbce5qur.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543249/yir7sxxqxkaivrvcbwsv.jpg",
