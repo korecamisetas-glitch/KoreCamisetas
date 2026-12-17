@@ -432,5 +432,23 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p20",
+    "name": "BAYERN MUNICH suplente 2026/27",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543104/nvrfpzghmezaekngdwco.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543105/rzh4hisgqc8ezc4s4dke.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543105/rsbp9tv3apaqnqnm9fkl.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543106/hlg0gqseeyzjpyf7mm8k.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
