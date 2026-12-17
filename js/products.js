@@ -450,5 +450,23 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p21",
+    "name": "NTER MILAN retro 2010",
+    "price": 48000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543247/tvpt0aqghvs3gbce5qur.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543249/yir7sxxqxkaivrvcbwsv.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543251/wxh1nrhdxygyo4hhevun.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797543252/bqasuypmxmfvmoytruf2.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
