@@ -303,5 +303,30 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p14",
+    "name": "BOCA TITULAR 1995/96",
+    "price": 48000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541779/txqcijybsytbwdypyfu4.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541779/njtqfmxibkydwjuuwvli.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541780/vlzb1nolvfilnftcp92r.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541781/yow6qjldxqrxetca0ujj.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541781/vazv8iesdzql1qwzu79o.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541782/m6yj5u4d2e0kfx6nfoer.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541783/xolahowpl15csuphez7q.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541783/utwtkwncnlun4lsueh4y.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541784/awtxrk9n9wgxdxrzxd1c.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541785/u87wwpl6eetasdlekfib.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541785/bsbnve6cngovbt4pqrpl.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
