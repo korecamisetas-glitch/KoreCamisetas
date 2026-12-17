@@ -285,7 +285,7 @@ const PRODUCTS = [
   },
   {
     "id": "p13",
-    "name": "Boca Tercera Equipacion 1998/99",
+    "name": "Boca Tercera Equipación 1998/99",
     "price": 48000,
     "retro": true,
     "images": [
@@ -336,7 +336,7 @@ const PRODUCTS = [
   },
   {
     "id": "p15",
-    "name": "Atletico Madrid Tercera 2026/27",
+    "name": "Atlético Madrid Tercera 2026/27",
     "price": 45000,
     "images": [
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541980/e8iuraid1waaheen7okw.jpg",
