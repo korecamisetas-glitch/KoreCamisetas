@@ -414,5 +414,23 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p19",
+    "name": "CORINTHIANS titular 2026/27 - Depay",
+    "price": 46000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542968/e92ubin1sxukr92oiawu.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542968/qmhntj13wjuyku4dle2t.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542969/mdamh7d0oyjnuoochs5l.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542970/pqjm1xxcmtxpudcgige7.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
