@@ -353,5 +353,30 @@ const PRODUCTS = [
       "XL"
     ],
     "badge": "Nuevo"
+  },
+  {
+    "id": "p16",
+    "name": "MANCHESTER CITY titular 2026/27",
+    "price": 45000,
+    "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542140/fiobhsy0bmqefzddqhbj.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542142/fordhcvxoygee94a09i9.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542144/lfgvfi6pmahk06ox7pv9.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542146/msrieiaaojqptvwkeavt.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542149/qvzbexnnwedgyaxzwc0x.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542151/f9h3hsjftqgv5oemnx00.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542153/wgzzuxwveq7ytu79axit.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542156/zqgfemjrusfltt4dfq7b.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542158/zeatd4vbznu4tcxflfhc.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542160/ozr2syzykyix939zr5vn.jpg",
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797542162/j1xa27sxggimov4vdsmr.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "badge": "Nuevo"
   }
 ];
