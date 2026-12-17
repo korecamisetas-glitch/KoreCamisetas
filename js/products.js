@@ -129,6 +129,7 @@ const PRODUCTS = [
     "name": "Boca Aniversario 2001",
     "price": 45000,
     "images": [
+      "https://res.cloudinary.com/pjk7xabw/image/upload/v1797541291/av2uo1zfyrdwerfwvrrs.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873106/yxyycmljfdnchoclkj1w.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873107/fulsljkzms7rl5maptej.jpg",
       "https://res.cloudinary.com/pjk7xabw/image/upload/v1796873108/nv3kqekputmmqglxl0ti.jpg",
